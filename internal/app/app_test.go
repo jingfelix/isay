@@ -75,7 +75,7 @@ func TestValidateSynthOptions(t *testing.T) {
 	}
 	valid := synthOptions{
 		reference: reference, referenceText: "transcript", text: "hello", output: "out.wav", outputSet: true,
-		provider: "auto", threads: 2, steps: 4, speed: 1, minChars: 10,
+		provider: "auto", threads: 2, steps: 4, speed: 1, minChars: 10, socket: filepath.Join(t.TempDir(), "isay.sock"),
 	}
 	if err := validateSynthOptions(valid); err != nil {
 		t.Fatalf("valid options failed: %v", err)
