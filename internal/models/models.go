@@ -157,8 +157,8 @@ func download(ctx context.Context, sourceURL, destination string, output io.Writ
 	}
 	ok := false
 	defer func() {
-		file.Close()
 		if !ok {
+			file.Close()
 			os.Remove(destination)
 		}
 	}()
@@ -174,8 +174,11 @@ func download(ctx context.Context, sourceURL, destination string, output io.Writ
 	if err := file.Sync(); err != nil {
 		return err
 	}
+	if err := file.Close(); err != nil {
+		return err
+	}
 	ok = true
-	return file.Close()
+	return nil
 }
 
 func copyWithProgress(dst io.Writer, src io.Reader, total int64, output io.Writer) (int64, error) {
