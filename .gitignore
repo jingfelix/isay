@@ -1,0 +1,15 @@
+# Build output
+/bin/
+/dist/
+/isay
+
+# Generated audio
+*.wav
+
+# Downloaded model artifacts (keep the directory itself)
+/models/*
+!/models/.gitkeep
+
+# macOS
+.DS_Store
+
