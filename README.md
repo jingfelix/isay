@@ -39,6 +39,45 @@ models/
 大模型已由 `.gitignore` 排除，仓库只跟踪 `models/.gitkeep`。可通过
 `--model-dir` 或 `ISAY_MODEL_DIR` 改变模型目录。
 
+## 常驻模型服务
+
+每次单独运行 CLI 都需要加载 ZipVoice、vocoder 和 Core ML，短文本的模型加载
+时间可能比合成时间还长。可以在一个终端启动常驻服务：
+
+```bash
+./bin/isay serve
+# 或者
+make serve
+```
+
+服务加载一次模型后监听 Unix Socket。macOS 默认位置是：
+
+```text
+~/Library/Caches/isay/isay.sock
+```
+
+之后照常在其他终端使用 `isay`，不需要增加参数。CLI 会先检查 socket：连接成功
+就把请求交给常驻服务；socket 不存在或连接失败则自动在当前进程加载本地模型。
+CLI 不会自动启动 daemon。
+
+```bash
+./bin/isay \
+  -r reference.wav \
+  --reference-text '参考音频的准确转录' \
+  -o output.wav \
+  '这次请求会复用常驻模型。'
+```
+
+按 Ctrl-C 停止 `isay serve`，socket 会自动删除。也可以使用：
+
+- `--no-daemon`：强制本地加载，不检查 socket。
+- `--socket PATH` 或 `ISAY_SOCKET`：指定另一个 socket。
+- `isay serve --provider cpu`：指定 daemon 使用的 provider。
+
+连接 daemon 时，`--steps`、`--speed` 和 `--min-chars` 等生成参数仍然逐请求生效；
+provider、线程数和模型目录由 `isay serve` 启动参数决定。本机测试中，常驻模型的
+两次完整 CLI 请求分别耗时 1.33 秒和 1.18 秒；本地冷启动对照为 4.45 秒。
+
 ## 使用
 
 可以省略 `synthesize` 子命令：
@@ -85,7 +124,7 @@ WAV 应为非空的单声道 PCM WAV；采样率不必是 24 kHz，sherpa-onnx �
 
 常用调节项：
 
-- `--provider auto|coreml|cpu|cuda`：选择执行 provider。
+- `--provider auto|coreml|cpu|cuda`：选择本地生成或 daemon 启动时的 provider。
 - `-p, --play`：通过 macOS 默认扬声器播放。
 - `--steps 4`：ZipVoice flow-matching 步数，增加步数通常以速度换质量。
 - `--speed 1.0`：语速。

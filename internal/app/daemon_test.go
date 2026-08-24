@@ -40,6 +40,13 @@ func TestDaemonRoundTrip(t *testing.T) {
 		serverDone <- serveUnix(ctx, socketPath, generator, &bytes.Buffer{}, &bytes.Buffer{})
 	}()
 	waitForSocket(t, socketPath)
+	info, err := os.Lstat(socketPath)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if info.Mode().Perm() != 0o600 {
+		t.Fatalf("socket permissions = %v; want 0600", info.Mode().Perm())
+	}
 
 	want := generationRequest{
 		Text: "hello", Reference: "/tmp/reference.wav", ReferenceText: "reference",
