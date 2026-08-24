@@ -14,6 +14,7 @@ import (
 	"time"
 
 	"github.com/jingfelix/isay/internal/models"
+	"github.com/jingfelix/isay/internal/playback"
 	sherpa "github.com/k2-fsa/sherpa-onnx-go/sherpa_onnx"
 )
 
@@ -31,7 +32,8 @@ Setup options:
 Synthesis options:
   -r, --reference FILE   reference mono WAV file (required)
   --reference-text TEXT  exact transcript of the reference WAV (required)
-  -o, --output FILE      output WAV file (default: output.wav)
+  -o, --output FILE      save to a WAV file (default: output.wav unless --play)
+  -p, --play             play through the default speaker
   --text TEXT            text to synthesize (alternative to positional text)
   --model-dir DIR        model directory (default: $ISAY_MODEL_DIR or ./models)
   --provider NAME        auto, coreml, cpu, or cuda (default: auto)
@@ -98,6 +100,8 @@ type synthOptions struct {
 	reference     string
 	referenceText string
 	output        string
+	outputSet     bool
+	play          bool
 	text          string
 	modelDir      string
 	provider      string
@@ -150,8 +154,12 @@ func runSynthesize(ctx context.Context, args []string, stderr io.Writer) error {
 		Extra:               extra,
 	}
 
-	if err := os.MkdirAll(filepath.Dir(opts.output), 0o755); err != nil {
-		return fmt.Errorf("create output directory: %w", err)
+	outputPath, temporary, err := prepareOutput(opts)
+	if err != nil {
+		return err
+	}
+	if temporary {
+		defer os.Remove(outputPath)
 	}
 	started := time.Now()
 	lastProgress := -10
@@ -169,20 +177,30 @@ func runSynthesize(ctx context.Context, args []string, stderr io.Writer) error {
 	if audio == nil || len(audio.Samples) == 0 {
 		return errors.New("speech generation failed")
 	}
-	if !audio.Save(opts.output) {
-		return fmt.Errorf("could not save output WAV %q", opts.output)
+	if !audio.Save(outputPath) {
+		return fmt.Errorf("could not write generated WAV %q", outputPath)
 	}
 
 	elapsed := time.Since(started)
 	duration := float64(len(audio.Samples)) / float64(audio.SampleRate)
 	rtf := elapsed.Seconds() / duration
-	fmt.Fprintf(stderr, "Saved %s (%.2fs audio, generated in %s, RTF %.3f)\n", opts.output, duration, elapsed.Round(time.Millisecond), rtf)
+	if opts.outputSet || !opts.play {
+		fmt.Fprintf(stderr, "Saved %s (%.2fs audio, generated in %s, RTF %.3f)\n", outputPath, duration, elapsed.Round(time.Millisecond), rtf)
+	} else {
+		fmt.Fprintf(stderr, "Generated %.2fs audio in %s (RTF %.3f)\n", duration, elapsed.Round(time.Millisecond), rtf)
+	}
+	if opts.play {
+		fmt.Fprintln(stderr, "Playing through the default speaker…")
+		if err := playback.Play(ctx, outputPath); err != nil {
+			return err
+		}
+		fmt.Fprintln(stderr, "Playback finished")
+	}
 	return nil
 }
 
 func parseSynthOptions(args []string, stderr io.Writer) (synthOptions, error) {
 	opts := synthOptions{
-		output:   "output.wav",
 		modelDir: defaultModelDir(),
 		provider: "auto",
 		threads:  defaultThreads(),
@@ -197,6 +215,8 @@ func parseSynthOptions(args []string, stderr io.Writer) (synthOptions, error) {
 	fs.StringVar(&opts.referenceText, "reference-text", "", "reference WAV transcript")
 	fs.StringVar(&opts.output, "output", opts.output, "output WAV file")
 	fs.StringVar(&opts.output, "o", opts.output, "output WAV file")
+	fs.BoolVar(&opts.play, "play", false, "play through the default speaker")
+	fs.BoolVar(&opts.play, "p", false, "play through the default speaker")
 	fs.StringVar(&opts.text, "text", "", "text to synthesize")
 	fs.StringVar(&opts.modelDir, "model-dir", opts.modelDir, "model directory")
 	fs.StringVar(&opts.provider, "provider", opts.provider, "execution provider")
@@ -213,6 +233,14 @@ func parseSynthOptions(args []string, stderr io.Writer) (synthOptions, error) {
 	}
 	if opts.text == "" {
 		opts.text = strings.Join(fs.Args(), " ")
+	}
+	fs.Visit(func(item *flag.Flag) {
+		if item.Name == "output" || item.Name == "o" {
+			opts.outputSet = true
+		}
+	})
+	if !opts.play && !opts.outputSet {
+		opts.output = "output.wav"
 	}
 	return opts, nil
 }
@@ -234,8 +262,14 @@ func validateSynthOptions(opts synthOptions) error {
 	if strings.TrimSpace(opts.text) == "" {
 		return errors.New("text to synthesize is required")
 	}
-	if strings.TrimSpace(opts.output) == "" {
-		return errors.New("--output cannot be empty")
+	if opts.outputSet && strings.TrimSpace(opts.output) == "" {
+		return errors.New("--output cannot be empty when provided")
+	}
+	if !opts.play && strings.TrimSpace(opts.output) == "" {
+		return errors.New("use --output to save audio or --play to use the speaker")
+	}
+	if opts.play && !playback.Supported() {
+		return errors.New("--play is currently supported only on macOS")
 	}
 	if opts.threads < 1 {
 		return errors.New("--threads must be at least 1")
@@ -255,6 +289,26 @@ func validateSynthOptions(opts synthOptions) error {
 		return fmt.Errorf("unsupported provider %q; use auto, coreml, cpu, or cuda", opts.provider)
 	}
 	return nil
+}
+
+func prepareOutput(opts synthOptions) (path string, temporary bool, err error) {
+	if strings.TrimSpace(opts.output) != "" {
+		if err := os.MkdirAll(filepath.Dir(opts.output), 0o755); err != nil {
+			return "", false, fmt.Errorf("create output directory: %w", err)
+		}
+		return opts.output, false, nil
+	}
+
+	file, err := os.CreateTemp("", "isay-*.wav")
+	if err != nil {
+		return "", false, fmt.Errorf("create temporary output: %w", err)
+	}
+	name := file.Name()
+	if err := file.Close(); err != nil {
+		os.Remove(name)
+		return "", false, fmt.Errorf("close temporary output: %w", err)
+	}
+	return name, true, nil
 }
 
 func createTTS(paths models.Paths, opts synthOptions, stderr io.Writer) (*sherpa.OfflineTts, string, error) {

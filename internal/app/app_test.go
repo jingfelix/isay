@@ -40,6 +40,32 @@ func TestParseSynthOptions(t *testing.T) {
 	if opts.reference != "voice.wav" || opts.referenceText != "reference" || opts.output != "result.wav" || opts.text != "hello world" {
 		t.Fatalf("unexpected options: %+v", opts)
 	}
+	if !opts.outputSet {
+		t.Fatal("explicit -o was not detected")
+	}
+}
+
+func TestParsePlayWithoutPersistentOutput(t *testing.T) {
+	opts, err := parseSynthOptions([]string{
+		"-r", "voice.wav", "--reference-text", "reference", "-p", "hello",
+	}, &bytes.Buffer{})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !opts.play || opts.output != "" || opts.outputSet {
+		t.Fatalf("unexpected playback options: %+v", opts)
+	}
+}
+
+func TestPrepareTemporaryOutput(t *testing.T) {
+	path, temporary, err := prepareOutput(synthOptions{play: true})
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer os.Remove(path)
+	if !temporary || filepath.Ext(path) != ".wav" {
+		t.Fatalf("prepareOutput() = %q, %v", path, temporary)
+	}
 }
 
 func TestValidateSynthOptions(t *testing.T) {
@@ -48,7 +74,7 @@ func TestValidateSynthOptions(t *testing.T) {
 		t.Fatal(err)
 	}
 	valid := synthOptions{
-		reference: reference, referenceText: "transcript", text: "hello", output: "out.wav",
+		reference: reference, referenceText: "transcript", text: "hello", output: "out.wav", outputSet: true,
 		provider: "auto", threads: 2, steps: 4, speed: 1, minChars: 10,
 	}
 	if err := validateSynthOptions(valid); err != nil {

@@ -61,6 +61,19 @@ models/
   --text '要合成的文本'
 ```
 
+不保存文件、直接通过 macOS 默认扬声器播放：
+
+```bash
+./bin/isay \
+  -r reference.wav \
+  --reference-text '参考音频的准确转录' \
+  -p \
+  '要朗读的文本'
+```
+
+`-p -o output.wav` 可以同时播放和保存。只使用 `-p` 时，isay 会在播放结束后
+自动删除生成过程中使用的临时 WAV。
+
 参考转录必须与 WAV 中实际说出的内容一致，否则声音克隆质量会明显下降。参考
 WAV 应为非空的单声道 PCM WAV；采样率不必是 24 kHz，sherpa-onnx 会自动重采样。
 
@@ -73,6 +86,7 @@ WAV 应为非空的单声道 PCM WAV；采样率不必是 24 kHz，sherpa-onnx �
 常用调节项：
 
 - `--provider auto|coreml|cpu|cuda`：选择执行 provider。
+- `-p, --play`：通过 macOS 默认扬声器播放。
 - `--steps 4`：ZipVoice flow-matching 步数，增加步数通常以速度换质量。
 - `--speed 1.0`：语速。
 - `--threads 4`：推理线程数。
