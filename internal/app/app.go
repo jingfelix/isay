@@ -20,6 +20,7 @@ const usage = `isay clones a voice from a reference WAV and synthesizes speech l
 
 Usage:
   isay setup [options]
+  isay record -o FILE [options]
   isay serve [options]
   isay synthesize [options] <text>
   isay [options] <text>
@@ -27,6 +28,13 @@ Usage:
 Setup options:
   --model-dir DIR        model directory (default: $ISAY_MODEL_DIR or ./models)
   --force                download models again
+
+Record options:
+  -o, --output FILE      output WAV file (required)
+  --duration DURATION    stop automatically, for example 10s
+  --sample-rate HZ       sample rate (default: 48000)
+  --channels N           1 for mono or 2 for stereo (default: 1)
+  --force                replace an existing output file
 
 Serve options:
   --socket PATH          Unix socket (default: $ISAY_SOCKET or user cache)
@@ -53,6 +61,8 @@ Synthesis options:
 
 Examples:
   isay setup
+  isay record -o reference.wav
+  isay record -o reference.wav --duration 10s
   isay serve
   isay -r reference.wav --reference-text "参考音频的准确转录" \
     -o greeting.wav "你好，这是由 isay 生成的语音。"
@@ -74,6 +84,12 @@ func Run(ctx context.Context, args []string, stdout, stderr io.Writer, version s
 		return 0
 	case "setup":
 		if err := runSetup(ctx, args[1:], stdout, stderr); err != nil {
+			fmt.Fprintf(stderr, "isay: %v\n", err)
+			return 1
+		}
+		return 0
+	case "record":
+		if err := runRecord(ctx, args[1:], os.Stdin, stdout, stderr); err != nil {
 			fmt.Fprintf(stderr, "isay: %v\n", err)
 			return 1
 		}
