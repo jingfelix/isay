@@ -39,6 +39,42 @@ models/
 大模型已由 `.gitignore` 排除，仓库只跟踪 `models/.gitkeep`。可通过
 `--model-dir` 或 `ISAY_MODEL_DIR` 改变模型目录。
 
+## 录制参考 WAV
+
+使用 macOS 默认麦克风开始录音，按 Enter 或 Ctrl-C 停止：
+
+```bash
+./bin/isay record -o reference.wav
+```
+
+也可以指定固定时长：
+
+```bash
+./bin/isay record -o reference.wav --duration 10s
+```
+
+默认输出 48 kHz、16-bit、单声道 PCM WAV，适合作为 ZipVoice 的参考音频。可用
+参数包括：
+
+- `--sample-rate 24000`：修改采样率，允许 8–192 kHz。
+- `--channels 2`：录制立体声；声音克隆建议保留默认单声道。
+- `--force`：原子替换已经存在的目标文件。
+
+isay 使用 macOS 原生 AVFoundation，不依赖 ffmpeg 或 SoX。首次录音时系统可能
+询问麦克风权限；如果权限被拒绝，请在“系统设置 → 隐私与安全性 → 麦克风”中
+允许 isay 或启动它的终端访问麦克风。录音先写入目标目录内的临时 WAV，成功
+结束并验证文件头后才会替换目标文件。
+
+录制时请同时记下准确转录，之后可以直接合成：
+
+```bash
+./bin/isay \
+  -r reference.wav \
+  --reference-text '刚才录音中实际说出的内容' \
+  -p \
+  '需要合成的文本'
+```
+
 ## 常驻模型服务
 
 每次单独运行 CLI 都需要加载 ZipVoice、vocoder 和 Core ML，短文本的模型加载
