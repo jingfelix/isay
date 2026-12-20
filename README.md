@@ -1,181 +1,134 @@
 # isay
 
-`isay` 是一个用 Swift 编写的本地零样本声音克隆 CLI。它用
-[ZipVoice-Distill](https://github.com/k2-fsa/ZipVoice) 和 Vocos 声码器，根据一段
-参考 WAV 及其准确转录，生成用相似音色朗读目标文本的 WAV 文件。
+在 Mac 上本地运行的声音克隆命令行工具：给它一段几秒钟的录音和录音里说的话，它就能用相似的
+音色朗读任意中英文文本。
 
-模型通过 [MLX](https://github.com/ml-explore/mlx-swift) 在 Apple GPU 上以半精度运行。
-运行时不需要 Python；模型安装后不需要联网。
+- **完全本地**：模型安装好以后不需要联网，也不需要 Python。
+- **快**：在 M4 上生成 16 秒语音约需 0.9 秒。
+- **省内存**：进程峰值约 145 MiB，另有约 260 MiB 的权重从磁盘映射，系统可以随时回收。
 
-## 环境要求
+使用 [ZipVoice-Distill](https://github.com/k2-fsa/ZipVoice) 模型和 Vocos 声码器，用 Swift 编写，
+通过 [MLX](https://github.com/ml-explore/mlx-swift) 在 Apple GPU 上运行。
 
-- Apple Silicon Mac，macOS 14 或更新版本（不支持 Intel Mac 和 CUDA）
-- 构建需要 Xcode 26（MLX 的 Metal 着色器不能用 `swift build` 编译）
+请只克隆自己的声音，或已经得到本人同意的声音。
 
-## 构建和安装模型
+## 快速开始
+
+需要 Apple Silicon Mac、macOS 14 以上和 Xcode 26。
 
 ```bash
-make build
-./bin/isay setup
+git clone https://github.com/jingfelix/isay.git
+cd isay
+make build            # 第一次约需 2 分钟
+./bin/isay setup      # 下载约 540 MiB，转换后占用约 278 MiB
 ```
 
-构建产物是 `bin/isay` 和 `bin/mlx.metallib`。移动程序时，两个文件要放在同一目录。
-
-`setup` 下载固定版本的原始权重和英文音素数据并校验 SHA-256，转换后得到约 278 MiB 的文件：
-
-```text
-models/isay/
-├── model-fp16.safetensors   ZipVoice-Distill 和 Vocos 的 FP16 权重
-├── tokens.txt
-└── espeak-ng-data/          英文音素数据
-```
-
-下载的原始文件约 540 MiB，转换后自动删除。如果模型目录里还有旧版 isay 下载的原始
-权重，`setup` 会直接使用，不再下载。`setup --force` 重新下载并转换。可以用
-`--model-dir` 或 `ISAY_MODEL_DIR` 改变模型目录。
-
-## 录制参考 WAV
-
-使用 macOS 默认麦克风开始录音，按 Enter 或 Ctrl-C 停止：
+录一段自己的声音，读一句话，按 Enter 停止：
 
 ```bash
 ./bin/isay record -o reference.wav
 ```
 
-也可以指定固定时长：
+用这段声音朗读新的文本：
 
 ```bash
-./bin/isay record -o reference.wav --duration 10s
+./bin/isay -r reference.wav --reference-text '刚才录音里说的话' -p '你好，这是由 isay 生成的语音。'
 ```
 
-默认输出 48 kHz、16-bit、单声道 PCM WAV，适合作为 ZipVoice 的参考音频。可用
-参数包括：
-
-- `--sample-rate 24000`：修改采样率，允许 8–192 kHz。
-- `--channels 2`：录制立体声；声音克隆建议保留默认单声道。
-- `--force`：原子替换已经存在的目标文件。
-
-isay 使用 macOS 原生 AVFoundation，不依赖 ffmpeg 或 SoX。首次录音时系统可能
-询问麦克风权限；如果权限被拒绝，请在“系统设置 → 隐私与安全性 → 麦克风”中
-允许 isay 或启动它的终端访问麦克风。录音先写入目标目录内的临时 WAV，成功
-结束并验证文件头后才会替换目标文件。
-
-录制时请同时记下准确转录，之后可以直接合成：
-
-```bash
-./bin/isay \
-  -r reference.wav \
-  --reference-text '刚才录音中实际说出的内容' \
-  -p \
-  '需要合成的文本'
-```
+`--reference-text` 要和录音内容逐字一致，否则音色会明显变差。
 
 ## 使用
 
-可以省略 `synthesize` 子命令：
+### 合成
+
+| 选项 | 作用 |
+|---|---|
+| `-r`, `--reference FILE` | 参考录音，单声道 WAV，采样率不限（必填） |
+| `--reference-text TEXT` | 参考录音的准确文字（必填） |
+| `-p`, `--play` | 生成后直接播放 |
+| `-o`, `--output FILE` | 保存为 WAV，会覆盖同名文件；没有 `-p` 时默认是 `output.wav` |
+| `--speed 1.0` | 语速 |
+| `--steps 4` | 采样步数，增加步数通常以速度换质量 |
+| `--seed 42` | 随机种子；不满意时换一个数字，种子相同则结果相同 |
+| `--min-chars 10` | 短于这个字数的句子会和后面的句子合并 |
+
+`-p` 和 `-o` 可以同时使用。完整列表见 `./bin/isay help`。
+
+文本按句末标点分段生成。连同参考录音超过约 43 秒的长句会在逗号等停顿处再分；完全没有停顿、
+连同参考录音超过约 82 秒的句子会报错，加上标点即可。
+
+### 录音
+
+默认用系统麦克风录成 48 kHz、16-bit 单声道 WAV，按 Enter 或 Ctrl-C 停止。
+
+- `--duration 10s`：到时间自动停止。
+- `--force`：替换已有文件。
+- `--sample-rate`、`--channels`：修改采样率和声道数。克隆声音需要单声道。
+
+第一次录音时系统会询问麦克风权限。如果之前拒绝过，在“系统设置 → 隐私与安全性 → 麦克风”里允许
+isay 或你使用的终端。
+
+### 在任意目录使用
 
 ```bash
-./bin/isay \
-  --reference reference.wav \
-  --reference-text '这是一段测试语音，用来测试 TTS 模型的生成效果' \
-  --output output.wav \
-  '你好，这是由 isay 生成的一段语音。'
+ln -s "$PWD/bin/isay" ~/.local/bin/isay      # 或 PATH 中的其他目录
+echo "export ISAY_MODEL_DIR='$PWD/models'" >> ~/.zshrc
 ```
 
-也可以显式使用子命令和 `--text`：
+isay 默认在当前目录的 `models/` 里找模型，所以需要设置 `ISAY_MODEL_DIR`，或每次加上
+`--model-dir`。如果要移动程序，`bin/isay` 和 `bin/mlx.metallib` 必须放在一起。
 
-```bash
-./bin/isay synthesize \
-  -r reference.wav \
-  --reference-text '参考音频的准确转录' \
-  -o output.wav \
-  --text '要合成的文本'
-```
+### 常驻服务
 
-用 `-p` 直接通过默认扬声器播放。`-p -o output.wav` 同时播放和保存；只用 `-p` 时，
-播放结束后自动删除临时 WAV。
-
-参考转录必须与 WAV 中实际说出的内容一致，否则声音克隆质量会明显下降。参考 WAV 应为
-非空的单声道文件，采样率不限。
-
-常用调节项（完整列表见 `./bin/isay help`）：
-
-- `--steps 4`：flow-matching 步数，增加步数通常以速度换质量。
-- `--speed 1.0`：语速。
-- `--min-chars 10`：每个句子分块的最少字符数。
-- `--seed 42`：随机种子。相同的输入和种子得到相同的音频。
-
-旧版的 `--provider auto|mps` 仍可使用；`cpu` 和 `cuda` 会报错。`--threads` 和 `--debug`
-不再起作用。
-
-## 常驻模型服务
-
-每次单独运行只需不到 0.1 秒加载模型，通常不需要常驻服务。连续生成很多短句时，可以用它
-省去这部分时间：
+加载模型不到 0.1 秒，一般不需要常驻。要连续生成很多短句时，可以另开一个终端运行：
 
 ```bash
 ./bin/isay serve
 ```
 
-服务监听 `~/Library/Caches/isay/isay.sock`。之后照常使用 `isay`，连接成功就由服务生成，
-否则在本地加载模型。按 Ctrl-C 停止服务，socket 会自动删除。也可以使用：
-
-- `--no-daemon`：不使用常驻服务。
-- `--socket PATH` 或 `ISAY_SOCKET`：指定另一个 socket。
-
-升级前启动的旧版服务需要先停止；新旧协议不会互相复用。
+之后照常使用 `isay`，它会自动连接服务，连不上就在本地生成。`--no-daemon` 可以跳过服务，
+`--socket` 或 `ISAY_SOCKET` 可以换一个 socket 路径。按 Ctrl-C 停止。
 
 ## 内存和速度
 
-Apple M4，同一段 5.9 秒参考录音，4 步，生成 16.2 秒音频：
+Apple M4，5.9 秒参考录音，4 步，生成 16.2 秒音频。对比的是本项目以前的 PyTorch 版本：
 
-| | 旧版（PyTorch FP32，MPS） | 当前版本 |
+| | PyTorch FP32 | 当前版本 |
 |---|---:|---:|
-| 进程内存峰值 | 2219 MiB | 141–149 MiB |
-| 常驻服务空闲时的内存 | 2219 MiB | 75–79 MiB |
-| 模型已加载时的生成时间 | 1.97 s | 0.89 s |
+| 进程内存峰值 | 2219 MiB | 约 145 MiB |
+| 映射的权重文件 | 已计入上一行 | 约 260 MiB |
+| 常驻服务空闲时 | 2219 MiB | 约 77 MiB |
+| 生成时间（模型已加载） | 1.97 s | 0.89 s |
 | 单独运行整条命令 | 4.9 s | 0.95 s |
 
-内存指 physical footprint，即“活动监视器”里显示的内存。权重文件约 260 MiB，由 GPU 直接
-读取磁盘映射，不计入上表：这些页面属于系统文件缓存，内存紧张时系统可以随时回收。峰值
-中约 45 MiB 是 Metal 驱动的固定开销。峰值有时会短暂高出几十 MiB，因为系统回收已释放的
-GPU 内存有延迟（测到的最高值是 225 MiB）。
+- 进程内存指“活动监视器”里显示的数值。映射的权重属于系统文件缓存，不计入其中，但生成时会占用
+  物理内存，所以实际用量约为两者之和。
+- 峰值取决于最长的一句，而不是全文长度；生成 149 秒音频时为 272 MiB。系统回收 GPU 内存有延迟，
+  峰值偶尔会高出几十 MiB。
+- 连续高负载运行，或其他程序也在使用 GPU 时，速度会变慢。
+- 每次重新构建后第一次运行要编译着色器，会多花一两秒。
 
-峰值随单句长度增长，不随全文长度增长。超过约 43 秒（含参考录音）的长句会在逗号等停顿处
-分段生成；149 秒音频的峰值为 272 MiB。新版本首次运行时系统要编译着色器，会多花一两秒。
-
-在相同随机噪声下，输出与 FP32 全精度版的长度完全相同，对数梅尔谱的均方根差异为
-0.3–1.0 dB。复现测量：
-
-```bash
-make bench
-./bin/isay-bench measure --reference reference.wav --reference-text '参考音频的准确转录'
-```
+精度为 FP16。使用相同的随机噪声时，5 段测试音频的长度与 FP32 版本完全相同，对数梅尔谱的均方根
+差异为 0.3–1.0 dB。
 
 ## 开发
 
 ```bash
-make test    # 单元测试
-make bench   # 构建开发工具 bin/isay-bench
+make test     # 单元测试
+make bench    # 构建开发工具 bin/isay-bench
+./bin/isay-bench measure --reference reference.wav --reference-text '录音里说的话'
 ```
 
-`isay-bench` 用于测量内存和速度、导出文本前端的结果，以及与 PyTorch 参考张量比较数值。
-文本前端与 Python 原版的逐符号对照（需要 `scripts/mlx-requirements.txt` 的环境）：
+MLX 的 Metal 着色器不能用 `swift build` 编译，所以构建使用 `xcodebuild`。
 
-```bash
-models/.mlx-venv/bin/python scripts/compare_text.py
-```
+`scripts/compare_text.py` 把文本处理的结果与 ZipVoice 的 Python 版逐条对照，需要
+`scripts/mlx-requirements.txt` 中的依赖。`docs/` 和其余 Python 脚本是选定当前方案之前的 PyTorch、
+MLX 和 sherpa-onnx 实验记录，isay 运行时不使用它们。
 
-`scripts/` 中其余 Python 脚本和 `docs/` 中的其他报告，是选定当前方案之前的 PyTorch、
-MLX 和 sherpa-onnx 实验记录，isay 运行时不使用它们。PyTorch 脚本的依赖锁定在
-`scripts/torch-requirements.txt`。
+## 致谢和许可证
 
-中文分词、拼音和数字读法来自 [swift-chinese-g2p](https://github.com/jingfelix/swift-chinese-g2p)（MIT）。
-英文音素来自 [espeak-ng](https://github.com/espeak-ng/espeak-ng-spm)，它采用 GPL-3.0 许可证并静态链接，
-分发编译好的 isay 时需要遵守该许可证。
-
-上游参考：
-
-- [ZipVoice 源码和推理说明](https://github.com/k2-fsa/ZipVoice)
-- [ZipVoice-Distill 权重](https://huggingface.co/k2-fsa/ZipVoice/tree/main/zipvoice_distill)
-- [Vocos 权重](https://huggingface.co/charactr/vocos-mel-24khz)
+- 模型：[ZipVoice](https://github.com/k2-fsa/ZipVoice)、
+  [Vocos](https://huggingface.co/charactr/vocos-mel-24khz)
+- 中文分词、拼音和数字读法：[swift-chinese-g2p](https://github.com/jingfelix/swift-chinese-g2p)（MIT）
+- 英文音素：[espeak-ng](https://github.com/espeak-ng/espeak-ng-spm)（GPL-3.0）。它会静态链接进
+  isay，分发编译好的程序时需要遵守该许可证。
