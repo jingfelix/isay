@@ -5,6 +5,8 @@
 
 # Generated audio
 *.wav
+__pycache__/
+*.pyc
 
 # Downloaded model artifacts (keep the directory itself)
 /models/*
@@ -13,3 +15,8 @@
 # macOS
 .DS_Store
 
+
+# Swift build products and the downloaded espeak-ng sources (GPL-3.0)
+/.build/
+/Sources/CEspeak/vendor/
+/Sources/isay/Version.swift
