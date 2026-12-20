@@ -95,8 +95,7 @@ public final class Engine: SpeechGenerator {
         setenv("MLX_MAX_OPS_PER_BUFFER", "5", 0)
         // Return finished buffers to the system rather than keep them for reuse.
         Memory.cacheLimit = 0
-        tokenizer = try Tokenizer(
-            tokens: files.tokens, lexicon: files.lexicon, espeakData: files.espeakData)
+        tokenizer = try Tokenizer(tokens: files.tokens, espeakData: files.espeakData)
         let weights = try Weights(url: files.weights)
         model = try ZipVoice(weights)
         vocoder = try Vocos(weights)

@@ -1,11 +1,15 @@
 #!/usr/bin/env python3
 """Compare the Swift text frontend with the original Python one, symbol by symbol.
 
+swift-chinese-g2p reads words outside pypinyin's dictionary by way of their parts. Its
+own comparison script supplies the matching reference, taken from the build's checkout.
+
 The suites run in parallel processes; each one starts its own isay-bench.
 """
 
 import argparse
 import contextlib
+import importlib.util
 import io
 import json
 import logging
@@ -95,11 +99,15 @@ def suites():
 
 
 def check(job):
-    name, texts, bench, models = job
+    name, texts, bench, models, g2p = job
     logging.disable(logging.CRITICAL)
-    from mlx_zipvoice.tokenizer import EmiliaTokenizer
+    from mlx_zipvoice import tokenizer as zipvoice
 
-    tokenizer = EmiliaTokenizer(str(Path(models) / "isay/tokens.txt"))
+    spec = importlib.util.spec_from_file_location("g2p", Path(g2p) / "scripts/compare_with_python.py")
+    reference = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(reference)
+    zipvoice.lazy_pinyin = reference.lazy_pinyin_by_parts
+    tokenizer = zipvoice.EmiliaTokenizer(str(Path(models) / "isay/tokens.txt"))
     lines = "".join(json.dumps(text) + "\n" for text in texts)
     process = subprocess.run(
         [bench, "symbols", "--model-dir", models], input=lines, capture_output=True, text=True, check=True
@@ -117,12 +125,13 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--bench", default=str(ROOT / ".build/xcode/Build/Products/Release/isay-bench"))
     parser.add_argument("--model-dir", default=str(ROOT / "models"))
+    parser.add_argument("--g2p", default=str(ROOT / ".build/xcode/SourcePackages/checkouts/swift-chinese-g2p"))
     parser.add_argument("--suite", action="append", help="run only this suite")
     parser.add_argument("--jobs", type=int, default=4)
     parser.add_argument("--show", type=int, default=5)
     args = parser.parse_args()
     jobs = [
-        (name, texts, args.bench, args.model_dir)
+        (name, texts, args.bench, args.model_dir, args.g2p)
         for name, texts in suites().items()
         if not args.suite or name in args.suite
     ]

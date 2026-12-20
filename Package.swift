@@ -10,7 +10,8 @@ let package = Package(
     ],
     dependencies: [
         // 0.31.4 is the newest release whose manifest Swift 6.2 can read.
-        .package(url: "https://github.com/ml-explore/mlx-swift", exact: "0.31.4")
+        .package(url: "https://github.com/ml-explore/mlx-swift", exact: "0.31.4"),
+        .package(url: "https://github.com/jingfelix/swift-chinese-g2p", from: "0.1.0"),
     ],
     targets: [
         // Sources in vendor/ come from scripts/fetch_espeak.sh.
@@ -33,6 +34,8 @@ let package = Package(
                 .product(name: "MLX", package: "mlx-swift"),
                 .product(name: "MLXFast", package: "mlx-swift"),
                 .product(name: "MLXRandom", package: "mlx-swift"),
+                .product(name: "ChineseNumbers", package: "swift-chinese-g2p"),
+                .product(name: "Pinyin", package: "swift-chinese-g2p"),
             ]),
         .executableTarget(
             name: "isay",

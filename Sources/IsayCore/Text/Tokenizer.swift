@@ -1,4 +1,6 @@
+import ChineseNumbers
 import Foundation
+import Pinyin
 
 /// Mixed Chinese and English text to ZipVoice token IDs (the upstream EmiliaTokenizer).
 public final class Tokenizer {
@@ -12,13 +14,12 @@ public final class Tokenizer {
 
     private let identifiers: [String: Int32]
     package let padding: Int32
-    private let segmenter: WordSegmenter
-    private let pinyin: PinyinConverter
+    private let pinyin = PinyinConverter()
     private let chineseNumbers = ChineseNumberNormalizer()
     private let english = EnglishNormalizer()
     private let phonemizer: EnglishPhonemizer
 
-    public init(tokens: URL, lexicon: URL, espeakData: URL) throws {
+    public init(tokens: URL, espeakData: URL) throws {
         var identifiers: [String: Int32] = [:]
         for line in try String(contentsOf: tokens, encoding: .utf8).split(separator: "\n") {
             let fields = line.split(separator: "\t", omittingEmptySubsequences: false)
@@ -30,9 +31,6 @@ public final class Tokenizer {
         guard let padding = identifiers["_"] else { throw IsayError("\(tokens.path) has no padding token") }
         self.identifiers = identifiers
         self.padding = padding
-        let lexicon = try Lexicon(url: lexicon)
-        segmenter = WordSegmenter(lexicon: lexicon)
-        pinyin = PinyinConverter(lexicon: lexicon)
         phonemizer = EnglishPhonemizer(dataDirectory: espeakData)
     }
 
@@ -48,7 +46,7 @@ public final class Tokenizer {
             switch language {
             case .chinese: return chineseSymbols(segment)
             case .english: return englishSymbols(segment)
-            case .pinyin: return PinyinConverter.tokens(forToneNumbered: Self.trimmingBrackets(segment)) ?? []
+            case .pinyin: return PinyinTokens.split(Self.trimmingBrackets(segment)) ?? []
             case .tag: return [String(scalars: segment)]
             case .other: return []
             }
@@ -56,9 +54,8 @@ public final class Tokenizer {
     }
 
     private func chineseSymbols(_ text: [Unicode.Scalar]) -> [String] {
-        let normalized = Array(chineseNumbers.normalize(String(scalars: text)).unicodeScalars)
-        return pinyin.convert(segmenter.cut(normalized)).flatMap {
-            PinyinConverter.tokens(forToneNumbered: $0) ?? [String(scalars: $0)]
+        pinyin.convert(chineseNumbers.normalize(String(scalars: text))).flatMap {
+            PinyinTokens.split(Array($0.unicodeScalars)) ?? [$0]
         }
     }
 

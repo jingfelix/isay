@@ -9,19 +9,18 @@ public struct ModelFiles {
     public init(root: URL) { self.root = root }
 
     package var weights: URL { directory.appendingPathComponent("model-fp16.safetensors") }
-    package var lexicon: URL { directory.appendingPathComponent("lexicon.bin") }
     package var tokens: URL { directory.appendingPathComponent("tokens.txt") }
     package var espeakData: URL { directory.appendingPathComponent("espeak-ng-data") }
 
     public func validate() throws {
-        for url in [weights, lexicon, tokens, espeakData.appendingPathComponent("phondata")]
+        for url in [weights, tokens, espeakData.appendingPathComponent("phondata")]
         where !FileManager.default.fileExists(atPath: url.path) {
             throw IsayError("models are not ready: \(url.path) is missing (run `isay setup`)")
         }
     }
 }
 
-/// Downloads the original models and dictionaries and converts them for this program.
+/// Downloads the original models and converts them for this program.
 public struct Setup {
     struct Download {
         let url: String
@@ -45,18 +44,6 @@ public struct Setup {
             "https://huggingface.co/charactr/vocos-mel-24khz/resolve/0feb3fdd929bcd6649e0e7c5a688cf7dd012ef21/pytorch_model.bin",
         sha256: "97ec976ad1fd67a33ab2682d29c0ac7df85234fae875aefcc5fb215681a91b2a",
         previous: "vocos-mel-24khz/pytorch_model.bin")
-    private static let jiebaWords = Download(
-        url: "https://raw.githubusercontent.com/fxsjy/jieba/v0.42.1/jieba/dict.txt",
-        sha256: "7197c3211ddd98962b036cdf40324d1ea2bfaa12bd028e68faa70111a88e12a8")
-    private static let jiebaModel = Download(
-        url: "https://raw.githubusercontent.com/fxsjy/jieba/v0.42.1/jieba/finalseg/prob_emit.py",
-        sha256: "27d46b1c9efe4dd148fde8be042a21be40e3562d0c7f1273f9de7abae12ebb8d")
-    private static let phrases = Download(
-        url: "https://raw.githubusercontent.com/mozillazg/python-pinyin/v0.55.0/pypinyin/phrases_dict.json",
-        sha256: "a45ff140a6b631ca9c82127b280a2f414e0aba6bb2824a0e9d1e77fff359c665")
-    private static let characters = Download(
-        url: "https://raw.githubusercontent.com/mozillazg/python-pinyin/v0.55.0/pypinyin/pinyin_dict.json",
-        sha256: "5f294c01e6c6c0a1c8e329c79335a3f8e0b27d06bf1de7a99244b765892d1e5b")
     /// Only the compiled espeak-ng data inside this package is used.
     private static let espeak = Download(
         url:
@@ -94,15 +81,6 @@ public struct Setup {
         }
         try install(files.tokens) { output in
             try manager.copyItem(at: try fetch(Self.tokens, into: work), to: output)
-        }
-        try install(files.lexicon) { output in
-            let sources = try [Self.jiebaWords, Self.jiebaModel, Self.phrases, Self.characters].map {
-                try fetch($0, into: work)
-            }
-            report("Compiling Chinese dictionaries…")
-            try LexiconBuilder.build(
-                jiebaWords: sources[0], jiebaModel: sources[1], phrases: sources[2],
-                characters: sources[3], to: output)
         }
         try install(files.espeakData) { output in
             let archive = try fetch(Self.espeak, into: work)

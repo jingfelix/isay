@@ -1,5 +1,5 @@
 {
-  "originHash" : "e29c872315156ea02db453a1efb34de9cb5128f4e614bb786e8c1e2180116593",
+  "originHash" : "143ef701ccd3094d1268620e4af26568d5974815f2067a48ee77a120d7819458",
   "pins" : [
     {
       "identity" : "mlx-swift",
@@ -8,6 +8,15 @@
       "state" : {
         "revision" : "dc43e62d7055353c7f99fa071a4e71d29dfddc44",
         "version" : "0.31.4"
+      }
+    },
+    {
+      "identity" : "swift-chinese-g2p",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/jingfelix/swift-chinese-g2p",
+      "state" : {
+        "revision" : "54283a750e08907cc59456deacb6ac2abd5e6477",
+        "version" : "0.1.0"
       }
     },
     {

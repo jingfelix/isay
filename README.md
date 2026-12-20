@@ -21,12 +21,11 @@ make build
 
 构建产物是 `bin/isay` 和 `bin/mlx.metallib`。移动程序时，两个文件要放在同一目录。
 
-`setup` 下载固定版本的原始权重和中文词典并校验 SHA-256，转换后得到约 284 MiB 的文件：
+`setup` 下载固定版本的原始权重和英文音素数据并校验 SHA-256，转换后得到约 278 MiB 的文件：
 
 ```text
 models/isay/
 ├── model-fp16.safetensors   ZipVoice-Distill 和 Vocos 的 FP16 权重
-├── lexicon.bin              jieba 和 pypinyin 的词典
 ├── tokens.txt
 └── espeak-ng-data/          英文音素数据
 ```

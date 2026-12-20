@@ -89,7 +89,7 @@ func compare(files: ModelFiles, fixture: URL) throws {
 
 /// One JSON string per input line, one JSON array of symbols per output line.
 func dumpSymbols(files: ModelFiles) throws {
-    let tokenizer = try Tokenizer(tokens: files.tokens, lexicon: files.lexicon, espeakData: files.espeakData)
+    let tokenizer = try Tokenizer(tokens: files.tokens, espeakData: files.espeakData)
     while let line = readLine() {
         let text = try JSONDecoder().decode(String.self, from: Data(line.utf8))
         print(String(decoding: try JSONEncoder().encode(tokenizer.symbols(for: text)), as: UTF8.self))

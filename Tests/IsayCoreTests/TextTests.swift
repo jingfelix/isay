@@ -3,17 +3,6 @@ import XCTest
 @testable import IsayCore
 
 final class TextTests: XCTestCase {
-    func testChineseNumbers() {
-        let normalizer = ChineseNumberNormalizer()
-        for (text, expected) in [
-            "今天是2026年10月14日": "今天是二零二六年十月十四日", "涨了12.5%": "涨了百分之十二点五",
-            "3/4": "四分之三", "-5℃": "-五摄氏度", "10010": "一万零一十", "3-5个": "三到五个", "没有数字": "没有数字",
-            "12345678901234567890": "12345678901234567890",
-        ] {
-            XCTAssertEqual(normalizer.normalize(text), expected)
-        }
-    }
-
     func testEnglishNumbers() throws {
         for (digits, expected) in [
             "0": "zero", "15": "fifteen", "42": "forty-two", "110": "one hundred and ten",
@@ -30,10 +19,10 @@ final class TextTests: XCTestCase {
     }
 
     func testPinyinTokens() {
-        XCTAssertEqual(PinyinConverter.tokens(forToneNumbered: Array("zhong1".unicodeScalars)), ["zh0", "ong1"])
-        XCTAssertEqual(PinyinConverter.tokens(forToneNumbered: Array("lü4".unicodeScalars)), ["l0", "v4"])
-        XCTAssertEqual(PinyinConverter.tokens(forToneNumbered: Array("an5".unicodeScalars)), ["an5"])
-        XCTAssertNil(PinyinConverter.tokens(forToneNumbered: Array("abc".unicodeScalars)))
+        XCTAssertEqual(PinyinTokens.split(Array("zhong1".unicodeScalars)), ["zh0", "ong1"])
+        XCTAssertEqual(PinyinTokens.split(Array("lü4".unicodeScalars)), ["l0", "v4"])
+        XCTAssertEqual(PinyinTokens.split(Array("an5".unicodeScalars)), ["an5"])
+        XCTAssertNil(PinyinTokens.split(Array("abc".unicodeScalars)))
     }
 
     func testSentenceSplitting() {
@@ -44,13 +33,13 @@ final class TextTests: XCTestCase {
         XCTAssertEqual(Engine.split("  \n ", minimumCount: 1), [])
     }
 
-    /// Uses the dictionaries from `isay setup`; scripts/compare_text.py covers far more.
+    /// Uses the files from `isay setup`; scripts/compare_text.py covers far more.
     func testSymbolsForMixedText() throws {
         let root = URL(fileURLWithPath: #filePath).deletingLastPathComponent()
             .appendingPathComponent("../../models").standardizedFileURL
         let files = ModelFiles(root: root)
         try XCTSkipUnless((try? files.validate()) != nil, "run `make setup` first")
-        let tokenizer = try Tokenizer(tokens: files.tokens, lexicon: files.lexicon, espeakData: files.espeakData)
+        let tokenizer = try Tokenizer(tokens: files.tokens, espeakData: files.espeakData)
         XCTAssertEqual(
             tokenizer.encode("今天是2026年10月14日。"),
             [
