@@ -2,8 +2,9 @@ import Foundation
 
 /// Messages between `isay` and `isay serve`: one JSON object and a newline each way.
 enum DaemonProtocol {
-    /// Versions 1 and 2 belong to the earlier ONNX and PyTorch daemons.
-    static let version = 3
+    /// Versions 1 and 2 belong to the earlier ONNX and PyTorch daemons, and version 3
+    /// to the time when there was only one model.
+    static let version = 4
     static let maximumRequestSize = 1 << 20
 
     struct Request: Codable {

@@ -8,7 +8,8 @@ private final class FakeGenerator: SpeechGenerator {
     let cancelled = XCTestExpectation(description: "cancelled")
 
     func generate(
-        _ request: GenerationRequest, progress: (String) -> Void, isCancelled: () -> Bool
+        _ request: GenerationRequest, progress: @escaping (String) -> Void,
+        isCancelled: @escaping () -> Bool
     ) throws -> GenerationResult {
         requests.append(request)
         if request.text == "fail" { throw IsayError("bad text") }
@@ -24,7 +25,7 @@ private final class FakeGenerator: SpeechGenerator {
 final class DaemonTests: XCTestCase {
     private var path = ""
     private let request = GenerationRequest(
-        text: "你好/世界\n", reference: "/r.wav", referenceText: "参考", output: "/o.wav", seed: .max)
+        model: .m5, text: "你好/世界\n", reference: "/r.wav", referenceText: "参考", output: "/o.wav", seed: .max)
 
     override func setUpWithError() throws {
         path = try temporaryDirectory().appendingPathComponent("run/isay.sock").path
@@ -75,11 +76,14 @@ final class DaemonTests: XCTestCase {
     func testRejectsOlderClients() throws {
         let generator = FakeGenerator()
         try withServer(generator) {
-            let socket = try UnixSocket()
-            try socket.connect(to: path)
-            try socket.writeLine(Data(#"{"version":2,"generation":{"text":"x"}}"#.utf8))
-            let line = try XCTUnwrap(socket.readLine(limit: 1000, timeout: 5, cancellation: Cancellation()))
-            XCTAssertTrue(String(decoding: line, as: UTF8.self).contains("protocol version mismatch"))
+            // Version 3 requests name no model.
+            for version in [2, 3] {
+                let socket = try UnixSocket()
+                try socket.connect(to: path)
+                try socket.writeLine(Data(#"{"version":\#(version),"generation":{"text":"x"}}"#.utf8))
+                let line = try XCTUnwrap(socket.readLine(limit: 1000, timeout: 5, cancellation: Cancellation()))
+                XCTAssertTrue(String(decoding: line, as: UTF8.self).contains("protocol version mismatch"))
+            }
             XCTAssertTrue(generator.requests.isEmpty)
         }
     }

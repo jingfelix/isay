@@ -1,23 +1,43 @@
 import CryptoKit
 import Foundation
 
-/// Files used for synthesis, all produced by `Setup`.
-public struct ModelFiles {
-    public let root: URL
-    private var directory: URL { root.appendingPathComponent("isay") }
+/// Files that `Setup` produces for one model.
+protocol ModelFiles {
+    var all: [URL] { get }
+}
 
-    public init(root: URL) { self.root = root }
+extension ModelFiles {
+    func validate(_ name: VoiceModelName) throws {
+        for url in all where !FileManager.default.fileExists(atPath: url.path) {
+            throw IsayError(
+                "the \(name.rawValue) model is not ready: \(url.path) is missing (run `isay setup"
+                    + (name == .zipvoice ? "`)" : " --model \(name.rawValue)`)"))
+        }
+    }
+}
+
+package struct ZipVoiceFiles: ModelFiles {
+    private let directory: URL
+
+    package init(root: URL) { directory = root.appendingPathComponent("isay") }
 
     package var weights: URL { directory.appendingPathComponent("model-fp16.safetensors") }
     package var tokens: URL { directory.appendingPathComponent("tokens.txt") }
     package var espeakData: URL { directory.appendingPathComponent("espeak-ng-data") }
+    var all: [URL] { [weights, tokens, espeakData.appendingPathComponent("phondata")] }
+}
 
-    public func validate() throws {
-        for url in [weights, tokens, espeakData.appendingPathComponent("phondata")]
-        where !FileManager.default.fileExists(atPath: url.path) {
-            throw IsayError("models are not ready: \(url.path) is missing (run `isay setup`)")
-        }
-    }
+package struct M5Files: ModelFiles {
+    private let directory: URL
+
+    package init(root: URL) { directory = root.appendingPathComponent("m5") }
+
+    package var language: URL { directory.appendingPathComponent("language-fp16.safetensors") }
+    package var textEmbeddings: URL { directory.appendingPathComponent("text-embeddings-fp16.safetensors") }
+    package var encoder: URL { directory.appendingPathComponent("codec-encoder-fp16.safetensors") }
+    package var decoder: URL { directory.appendingPathComponent("codec-decoder-fp16.safetensors") }
+    package var vocabulary: URL { directory.appendingPathComponent("vocabulary.bin") }
+    var all: [URL] { [language, textEmbeddings, encoder, decoder, vocabulary] }
 }
 
 /// Downloads the original models and converts them for this program.
@@ -50,39 +70,55 @@ public struct Setup {
             "https://github.com/csukuangfj/piper-phonemize/releases/download/v1.5.0/piper_phonemize-1.5.0-cp311-cp311-macosx_11_0_arm64.whl",
         sha256: "1d185c9521143153b380b40fed32a11e85dfca3e5a36f83540c3d6b72cd6bf7c")
 
-    private let files: ModelFiles
+    private static let m5Base =
+        "https://huggingface.co/ASLP-lab/M5-TTS-50M-VoiceClone/resolve/22a225e506c7f107503103fd386092f76af5bc5b/"
+    private static let m5Language = Download(url: m5Base + "model.safetensors", sha256: "6c1ac8578aafb07d444e284c76d16d6529e87e1971189c76ff1795bf1252d623")
+    private static let m5Vocabulary = Download(url: m5Base + "tokenizer/tokenizer.json", sha256: "c8e344fb99b05f0a3f8a126a137d6a21a4af73470548c1a4031c89935e67713d")
+    private static let m5Codec = Download(
+        url:
+            "https://huggingface.co/ASLP-lab/M5-TTS-Audio-Tokenizer/resolve/1466860350eac199280b6eaa8e90e55dc5cf051e/model.safetensors",
+        sha256: "836b7b357f5ea43e889936a3709af68dfe3751881acefe4ecf0dbd30ba571258")
+
+    private let root: URL
+    private let model: VoiceModelName
     private let force: Bool
     private let cancellation: Cancellation
     private let report: (String) -> Void
     private let manager = FileManager.default
 
     public init(
-        root: URL, force: Bool, cancellation: Cancellation = Cancellation(),
+        root: URL, model: VoiceModelName, force: Bool, cancellation: Cancellation = Cancellation(),
         report: @escaping (String) -> Void
     ) {
-        files = ModelFiles(root: root)
+        self.root = root
+        self.model = model
         self.force = force
         self.cancellation = cancellation
         self.report = report
     }
 
     public func run() throws {
-        let destination = files.weights.deletingLastPathComponent()
-        try manager.createDirectory(at: destination, withIntermediateDirectories: true)
-        let work = files.root.appendingPathComponent(".isay-setup-\(getpid())")
+        let work = root.appendingPathComponent(".isay-setup-\(getpid())")
         try manager.createDirectory(at: work, withIntermediateDirectories: true)
         defer { try? manager.removeItem(at: work) }
+        switch model {
+        case .zipvoice: try installZipVoice(ZipVoiceFiles(root: root), work)
+        case .m5: try installM5(M5Files(root: root), work)
+        }
+        report("The \(model.rawValue) model is ready in \(root.path)")
+    }
 
-        try install(files.weights) { output in
+    private func installZipVoice(_ files: ZipVoiceFiles, _ work: URL) throws {
+        try install([files.weights]) { outputs in
             let voice = try fetch(Self.voice, into: work)
             let vocoder = try fetch(Self.vocoder, into: work)
             report("Converting weights to half precision…")
-            try WeightConverter.convert(zipVoice: voice, vocos: vocoder, to: output)
+            try WeightConverter.convert(zipVoice: voice, vocos: vocoder, to: outputs[0])
         }
-        try install(files.tokens) { output in
-            try manager.copyItem(at: try fetch(Self.tokens, into: work), to: output)
+        try install([files.tokens]) { outputs in
+            try manager.copyItem(at: try fetch(Self.tokens, into: work), to: outputs[0])
         }
-        try install(files.espeakData) { output in
+        try install([files.espeakData]) { outputs in
             let archive = try fetch(Self.espeak, into: work)
             let unpacked = work.appendingPathComponent("espeak")
             let process = Process()
@@ -94,26 +130,47 @@ public struct Setup {
             process.waitUntilExit()
             guard process.terminationStatus == 0 else { throw IsayError("cannot unpack the espeak-ng data") }
             try manager.moveItem(
-                at: unpacked.appendingPathComponent("piper_phonemize/espeak-ng-data"), to: output)
+                at: unpacked.appendingPathComponent("piper_phonemize/espeak-ng-data"), to: outputs[0])
         }
-        try files.validate()
-        report("Models are ready in \(files.root.path)")
+        try files.validate(model)
     }
 
-    /// Build a file beside its destination, then move it into place only when complete.
-    private func install(_ destination: URL, _ build: (URL) throws -> Void) throws {
-        let exists = manager.fileExists(atPath: destination.path)
-        if exists, !force { return }
-        let partial = destination.appendingPathExtension("part")
-        try? manager.removeItem(at: partial)
-        defer { try? manager.removeItem(at: partial) }
+    private func installM5(_ files: M5Files, _ work: URL) throws {
+        try install([files.vocabulary]) { outputs in
+            try BytePairTokenizer.convert(try fetch(Self.m5Vocabulary, into: work), to: outputs[0])
+        }
+        try install([files.language, files.textEmbeddings]) { outputs in
+            let checkpoint = try fetch(Self.m5Language, into: work)
+            report("Converting weights to half precision…")
+            try WeightConverter.convert(m5: checkpoint, language: outputs[0], textEmbeddings: outputs[1])
+        }
+        try install([files.encoder, files.decoder]) { outputs in
+            let checkpoint = try fetch(Self.m5Codec, into: work)
+            report("Converting weights to half precision…")
+            try WeightConverter.convert(codec: checkpoint, encoder: outputs[0], decoder: outputs[1])
+        }
+        try files.validate(model)
+    }
+
+    /// Build files beside their destinations, then move them into place only when all
+    /// are complete.
+    private func install(_ destinations: [URL], _ build: ([URL]) throws -> Void) throws {
+        if !force, destinations.allSatisfy({ manager.fileExists(atPath: $0.path) }) { return }
+        let partial = destinations.map { $0.appendingPathExtension("part") }
+        func removePartial() { partial.forEach { try? manager.removeItem(at: $0) } }
+        try manager.createDirectory(
+            at: destinations[0].deletingLastPathComponent(), withIntermediateDirectories: true)
+        removePartial()
+        defer { removePartial() }
         try build(partial)
-        if exists { try manager.removeItem(at: destination) }
-        try manager.moveItem(at: partial, to: destination)
+        for (source, destination) in zip(partial, destinations) {
+            if manager.fileExists(atPath: destination.path) { try manager.removeItem(at: destination) }
+            try manager.moveItem(at: source, to: destination)
+        }
     }
 
     private func fetch(_ download: Download, into directory: URL) throws -> URL {
-        if let previous = download.previous.map({ files.root.appendingPathComponent($0) }), !force,
+        if let previous = download.previous.map({ root.appendingPathComponent($0) }), !force,
             (try? Self.digest(of: previous)) == download.sha256
         {
             report("Using \(previous.path)")

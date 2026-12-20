@@ -19,11 +19,14 @@ struct EnglishNormalizer {
     private let percent = Substitution(#"([0-9\.\,]*[0-9]+%)"#)
     private let ordinal = Substitution(#"[0-9]+(st|nd|rd|th)"#)
     private let number = Substitution(#"[0-9]+"#)
+    private let expandsAbbreviations: Bool
+
+    init(expandsAbbreviations: Bool = true) { self.expandsAbbreviations = expandsAbbreviations }
 
     /// Throws when a number is too large to read, like the original frontend.
     func normalize(_ text: String) throws -> String {
         var text = text
-        for (expression, replacement) in Self.abbreviations {
+        for (expression, replacement) in expandsAbbreviations ? Self.abbreviations : [] {
             text = expression.replace(in: text) { _ in replacement }
         }
         var failure: Error?

@@ -13,6 +13,7 @@ public struct CommandLineTool {
           isay [options] <text>
 
         Setup options:
+          --model NAME           model to install: zipvoice or m5 (default: zipvoice)
           --model-dir DIR        model directory (default: $ISAY_MODEL_DIR or ./models)
           --force                download and convert the models again
 
@@ -25,6 +26,7 @@ public struct CommandLineTool {
 
         Serve options:
           --socket PATH          Unix socket (default: $ISAY_SOCKET or user cache)
+          --model NAME           model to load first; requests may use others (default: zipvoice)
           --model-dir DIR        model directory (default: $ISAY_MODEL_DIR or ./models)
 
         Synthesis options:
@@ -33,9 +35,11 @@ public struct CommandLineTool {
           -o, --output FILE      save to a WAV file (default: output.wav unless --play)
           -p, --play             play through the default speaker
           --text TEXT            text to synthesize (alternative to positional text)
+          --model NAME           zipvoice: fast, Chinese and English; or m5: also German,
+                                 French, Japanese and Korean (default: zipvoice)
           --model-dir DIR        model directory used without a daemon
-          --steps N              flow-matching steps (default: 4)
-          --speed NUMBER         speech speed (default: 1.0)
+          --steps N              flow-matching steps, zipvoice only (default: 4)
+          --speed NUMBER         speech speed, zipvoice only (default: 1.0)
           --min-chars N          minimum characters per sentence chunk (default: 10)
           --seed N               random seed; the same seed repeats a result (default: 42)
           --socket PATH          Unix socket used to find an isay daemon
@@ -96,12 +100,12 @@ public struct CommandLineTool {
     }
 
     private func setUp(_ arguments: [String]) throws {
-        let options = try ParsedOptions(arguments, values: ["model-dir"], flags: ["force"])
+        let options = try ParsedOptions(arguments, values: ["model", "model-dir"], flags: ["force"])
         guard options.positional.isEmpty else { throw IsayError("setup accepts no positional arguments") }
         // An interrupted download leaves nothing behind that a later run would trust.
         try Setup(
-            root: SharedOptions.modelDirectory(options), force: try options.flag("force"),
-            cancellation: cancellation, report: output
+            root: SharedOptions.modelDirectory(options), model: try SharedOptions.model(options),
+            force: try options.flag("force"), cancellation: cancellation, report: output
         ).run()
     }
 
@@ -111,7 +115,8 @@ public struct CommandLineTool {
         guard options.positional.isEmpty else { throw IsayError("serve accepts no positional arguments") }
         try SharedOptions.checkObsolete(options, warn: diagnostics)
         let path = try SharedOptions.socketPath(options)
-        let engine = try Engine(files: ModelFiles(root: SharedOptions.modelDirectory(options)))
+        let engine = try Engine(
+            root: SharedOptions.modelDirectory(options), model: SharedOptions.model(options))
         try DaemonServer(path: path, generator: engine, cancellation: cancellation, log: output).run()
     }
 
@@ -129,7 +134,7 @@ public struct CommandLineTool {
         defer { if options.output == nil { try? FileManager.default.removeItem(at: destination) } }
 
         let request = GenerationRequest(
-            text: options.text, reference: URL(fileURLWithPath: options.reference).path,
+            model: options.model, text: options.text, reference: URL(fileURLWithPath: options.reference).path,
             referenceText: options.referenceText, output: destination.path, steps: options.steps,
             speed: options.speed, minChars: options.minChars, seed: options.seed)
         let result = try generate(request, options)
@@ -157,8 +162,9 @@ public struct CommandLineTool {
                 if let reason { diagnostics("isay daemon unavailable (\(reason)); generating locally") }
             }
         }
-        let engine = try Engine(files: ModelFiles(root: options.modelDirectory))
-        return try engine.generate(request, progress: diagnostics) { cancellation.isCancelled }
+        let engine = try Engine(root: options.modelDirectory, model: options.model)
+        return try engine.generate(
+            request, progress: diagnostics, isCancelled: { [cancellation] in cancellation.isCancelled })
     }
 
     private func record(_ arguments: [String]) throws {

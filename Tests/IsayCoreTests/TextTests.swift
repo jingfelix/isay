@@ -26,19 +26,19 @@ final class TextTests: XCTestCase {
     }
 
     func testSentenceSplitting() {
-        XCTAssertEqual(Engine.split("你好。再见。", minimumCount: 10), ["你好。再见。"])
+        XCTAssertEqual(Passages.split("你好。再见。", minimumCount: 10), ["你好。再见。"])
         XCTAssertEqual(
-            Engine.split("第一句话已经足够长了！？第二句话也是足够长的。尾巴", minimumCount: 10),
+            Passages.split("第一句话已经足够长了！？第二句话也是足够长的。尾巴", minimumCount: 10),
             ["第一句话已经足够长了！？", "第二句话也是足够长的。尾巴"])
-        XCTAssertEqual(Engine.split("  \n ", minimumCount: 1), [])
+        XCTAssertEqual(Passages.split("  \n ", minimumCount: 1), [])
     }
 
     /// Uses the files from `isay setup`; scripts/compare_text.py covers far more.
     func testSymbolsForMixedText() throws {
         let root = URL(fileURLWithPath: #filePath).deletingLastPathComponent()
             .appendingPathComponent("../../models").standardizedFileURL
-        let files = ModelFiles(root: root)
-        try XCTSkipUnless((try? files.validate()) != nil, "run `make setup` first")
+        let files = ZipVoiceFiles(root: root)
+        try XCTSkipUnless((try? files.validate(.zipvoice)) != nil, "run `make setup` first")
         let tokenizer = try Tokenizer(tokens: files.tokens, espeakData: files.espeakData)
         XCTAssertEqual(
             tokenizer.encode("今天是2026年10月14日。"),

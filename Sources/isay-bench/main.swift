@@ -26,7 +26,7 @@ func printJSON(_ value: Any) throws {
 }
 
 /// Relative RMS error of each stage against arrays exported by scripts/export_reference.py.
-func compare(files: ModelFiles, fixture: URL) throws {
+func compare(files: ZipVoiceFiles, fixture: URL) throws {
     struct Entry: Decodable { let shape: [Int] }
     struct Inputs: Decodable {
         let arrays: [String: Entry]
@@ -88,7 +88,7 @@ func compare(files: ModelFiles, fixture: URL) throws {
 }
 
 /// One JSON string per input line, one JSON array of symbols per output line.
-func dumpSymbols(files: ModelFiles) throws {
+func dumpSymbols(files: ZipVoiceFiles) throws {
     let tokenizer = try Tokenizer(tokens: files.tokens, espeakData: files.espeakData)
     while let line = readLine() {
         let text = try JSONDecoder().decode(String.self, from: Data(line.utf8))
@@ -96,7 +96,70 @@ func dumpSymbols(files: ModelFiles) throws {
     }
 }
 
-func measure(files: ModelFiles) throws {
+/// Compares every stage of M5 with arrays exported by scripts/export_m5_reference.py.
+func compareM5(files: M5Files, fixture: URL) throws {
+    let shapes = try JSONDecoder().decode(
+        [String: [Int]].self, from: Data(contentsOf: fixture.appendingPathComponent("shapes.json")))
+    func values<T>(_ name: String, _ type: T.Type) throws -> [T] {
+        try Data(contentsOf: fixture.appendingPathComponent(name)).withUnsafeBytes {
+            Array($0.bindMemory(to: type))
+        }
+    }
+    func codes(_ name: String) throws -> MLXArray { MLXArray(try values(name, Int32.self), shapes[name]!) }
+    func report(_ name: String, _ actual: [Float], _ expected: [Float]) {
+        guard actual.count == expected.count else {
+            return print(name, "has \(actual.count) values, expected \(expected.count)")
+        }
+        let error = zip(actual, expected).reduce(0.0) { $0 + pow(Double($1.0) - Double($1.1), 2) }
+        let norm = expected.reduce(0.0) { $0 + Double($1) * Double($1) }
+        print(name, String(format: "relative error %.3e (%.1f dB)", (error / norm).squareRoot(), -10 * log10(error / norm)))
+    }
+    func reportEqual(_ name: String, _ actual: [Int32], _ expected: [Int32]) {
+        let equal = zip(actual, expected).filter { $0 == $1 }.count
+        print(name, "\(equal) of \(expected.count) equal" + (actual.count == expected.count ? "" : ", got \(actual.count)"))
+    }
+
+    let text = M5Text(tokenizer: try BytePairTokenizer(url: files.vocabulary))
+    let identifiers = try values("text_ids.i32", Int32.self)
+    let spoken = option("text")
+    reportEqual("text", text.encode(spoken, M5Text.Language(of: spoken)), identifiers)
+
+    let recording = try WAVReader(url: URL(fileURLWithPath: option("reference")))
+    let prompt = try M5Reference.prepare(AudioFeatures.resample(recording.samples, from: recording.sampleRate))
+    let expectedPrompt = try values("prompt_audio.f32", Float.self)
+    report("reference audio", prompt, expectedPrompt)
+
+    let encoder = try M5CodecEncoder(Weights(url: files.encoder))
+    let expectedCodes = try codes("prompt_codes.i32")
+    let actualCodes = encoder.encode(expectedPrompt)
+    reportEqual("reference codes", actualCodes.asArray(Int32.self), expectedCodes.asArray(Int32.self))
+    print("  per codebook", (actualCodes .== expectedCodes).sum(axis: 0).asArray(Int.self), "of", expectedCodes.dim(0))
+
+    let language = try M5Language(Weights(url: files.language))
+    let table = try EmbeddingTable(url: files.textEmbeddings)
+    let frames = try codes("frames.i32")
+    let scores = language.scores(
+        prefix: concatenated([table(identifiers), language.embed(expectedCodes + 1)]), codes: frames)
+    report("scores", scores.asType(.float32).asArray(Float.self), try values("logits.f32", Float.self))
+    reportEqual("most likely codes", argMax(scores, axis: -1).asType(.int32).asArray(Int32.self), frames.asArray(Int32.self))
+
+    let decoder = try M5CodecDecoder(Weights(url: files.decoder))
+    let wave = try values("wave.f32", Float.self)
+    report("speech", try decoder.decode(codes("all_codes.i32"), from: 0), wave)
+    let start = expectedCodes.dim(0)
+    report("speech after reference", try decoder.decode(codes("all_codes.i32"), from: start), Array(wave[(start * 1920)...]))
+}
+
+/// One JSON string per input line, one JSON array of M5 tokens per output line.
+func dumpTokens(files: M5Files) throws {
+    let tokenizer = try BytePairTokenizer(url: files.vocabulary)
+    while let line = readLine() {
+        let text = try JSONDecoder().decode(String.self, from: Data(line.utf8))
+        print(String(decoding: try JSONEncoder().encode(tokenizer.encode(text)), as: UTF8.self))
+    }
+}
+
+func measure(root: URL, model: VoiceModelName) throws {
     func snapshot(_ stage: String, _ extra: [String: Any] = [:]) throws {
         let usage = ProcessMemory.usage()
         try printJSON(
@@ -108,7 +171,7 @@ func measure(files: ModelFiles) throws {
             ]) { first, _ in first })
     }
     let started = Date()
-    let engine = try Engine(files: files)
+    let engine = try Engine(root: root, model: model)
     try snapshot("ready", ["seconds": Date().timeIntervalSince(started)])
     let output = URL(fileURLWithPath: option("output", default: NSTemporaryDirectory()))
     try FileManager.default.createDirectory(at: output, withIntermediateDirectories: true)
@@ -122,7 +185,7 @@ func measure(files: ModelFiles) throws {
             Memory.peakMemory = 0
             let result = try engine.generate(
                 GenerationRequest(
-                    text: text, reference: option("reference"), referenceText: option("reference-text"),
+                    model: model, text: text, reference: option("reference"), referenceText: option("reference-text"),
                     output: output.appendingPathComponent("\(name)_\(index).wav").path))
             try snapshot(
                 "\(name)_\(index)",
@@ -133,20 +196,32 @@ func measure(files: ModelFiles) throws {
     try snapshot("idle")
 }
 
-let files = ModelFiles(root: URL(fileURLWithPath: option("model-dir", default: "models")))
+let root = URL(fileURLWithPath: option("model-dir", default: "models"))
+guard let model = VoiceModelName(rawValue: option("model", default: "zipvoice")) else { fail("unknown model") }
 do {
     switch CommandLine.arguments.dropFirst().first {
-    case "compare": try compare(files: files, fixture: URL(fileURLWithPath: option("fixture")))
-    case "symbols": try dumpSymbols(files: files)
-    case "measure": try measure(files: files)
+    case "compare":
+        let fixture = URL(fileURLWithPath: option("fixture"))
+        switch model {
+        case .zipvoice: try compare(files: ZipVoiceFiles(root: root), fixture: fixture)
+        case .m5: try compareM5(files: M5Files(root: root), fixture: fixture)
+        }
+    case "symbols":
+        switch model {
+        case .zipvoice: try dumpSymbols(files: ZipVoiceFiles(root: root))
+        case .m5: try dumpTokens(files: M5Files(root: root))
+        }
+    case "measure": try measure(root: root, model: model)
     case "generate":
-        _ = try Engine(files: files).generate(
+        _ = try Engine(root: root, model: model).generate(
             GenerationRequest(
-                text: option("text"), reference: option("reference"),
-                referenceText: option("reference-text"), output: option("output")))
+                model: model, text: option("text"), reference: option("reference"),
+                referenceText: option("reference-text"), output: option("output"),
+                seed: UInt64(option("seed", default: "42")) ?? 42))
     case "setup":
-        try Setup(root: files.root, force: CommandLine.arguments.contains("--force")) { print($0) }.run()
-    default: fail("usage: isay-bench compare|symbols|measure|generate|setup [--model-dir DIR] …")
+        try Setup(root: root, model: model, force: CommandLine.arguments.contains("--force")) { print($0) }.run()
+    default:
+        fail("usage: isay-bench compare|symbols|measure|generate|setup [--model NAME] [--model-dir DIR] …")
     }
 } catch {
     fail("\(error)")

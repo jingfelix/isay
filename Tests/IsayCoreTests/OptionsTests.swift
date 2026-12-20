@@ -37,6 +37,16 @@ final class OptionsTests: XCTestCase {
         XCTAssertFalse(options.useDaemon)
     }
 
+    func testModels() throws {
+        let base = ["-r", reference, "--reference-text", "参考"]
+        XCTAssertEqual(try SynthesisOptions(base + ["你好"]).model, .zipvoice)
+        XCTAssertEqual(try SynthesisOptions(base + ["--model", "m5", "你好"]).model, .m5)
+        XCTAssertEqual(try SynthesisOptions(base + ["--model=zipvoice", "--steps", "8", "你好"]).steps, 8)
+        for arguments in [["--model", "other"], ["--model", "m5", "--steps", "8"], ["--model", "m5", "--speed", "1"]] {
+            XCTAssertThrowsError(try SynthesisOptions(base + arguments + ["你好"]), "\(arguments)")
+        }
+    }
+
     func testPlayKeepsNoFileUnlessAsked() throws {
         let base = ["-r", reference, "--reference-text", "参考", "-p"]
         XCTAssertNil(try SynthesisOptions(base + ["你好"]).output)

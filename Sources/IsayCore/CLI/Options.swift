@@ -87,8 +87,16 @@ struct ParsedOptions {
 
 /// The model directory and the options that only mattered to the PyTorch version.
 enum SharedOptions {
-    static let values: Set<String> = ["model-dir", "provider", "threads"]
+    static let values: Set<String> = ["model", "model-dir", "provider", "threads"]
     static let flags: Set<String> = ["debug"]
+
+    static func model(_ options: ParsedOptions) throws -> VoiceModelName {
+        guard let text = options.string("model") else { return .zipvoice }
+        guard let model = VoiceModelName(rawValue: text) else {
+            throw IsayError("--model must be \(VoiceModelName.list)")
+        }
+        return model
+    }
 
     static func modelDirectory(_ options: ParsedOptions) -> URL {
         let fallback = environment("ISAY_MODEL_DIR") ?? "models"
@@ -120,6 +128,7 @@ enum SharedOptions {
 }
 
 struct SynthesisOptions {
+    var model: VoiceModelName
     var reference: String
     var referenceText: String
     var text: String
@@ -143,6 +152,7 @@ struct SynthesisOptions {
             flags: SharedOptions.flags.union(["play", "no-daemon"]),
             aliases: ["r": "reference", "o": "output", "p": "play"])
         try SharedOptions.checkObsolete(options, warn: warn)
+        model = try SharedOptions.model(options)
         modelDirectory = SharedOptions.modelDirectory(options)
         socketPath = try SharedOptions.socketPath(options)
         useDaemon = try !options.flag("no-daemon")
@@ -170,6 +180,10 @@ struct SynthesisOptions {
         output = options.string("output") ?? (play ? nil : "output.wav")
         if let output, output.isBlank { throw IsayError("--output cannot be empty when provided") }
 
+        // Ignoring these would look as if they had no audible effect.
+        for name in ["steps", "speed"] where model == .m5 && options.string(name) != nil {
+            throw IsayError("--\(name) is not available with --model m5")
+        }
         steps = try options.integer("steps", default: 4)
         guard steps >= 1 else { throw IsayError("--steps must be at least 1") }
         speed = try options.number("speed", default: 1)

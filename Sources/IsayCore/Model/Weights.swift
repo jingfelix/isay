@@ -12,33 +12,19 @@ package struct Weights {
     let byteCount: Int
 
     package init(url: URL) throws {
-        let file = try MappedFile(url: url)
-        let invalid = IsayError("\(url.path) is not a valid weight file; run `isay setup --force`")
-        guard file.count > 8 else { throw invalid }
-        let headerCount = Int(file.load(UInt64.self, at: 0))
-        guard headerCount > 0, headerCount < file.count - 8 else { throw invalid }
-        let header = Data(bytes: file.base + 8, count: headerCount)
-        guard let entries = try JSONSerialization.jsonObject(with: header) as? [String: Any] else {
-            throw invalid
-        }
-        let dataStart = 8 + headerCount
-
+        let contents = try SafetensorsFile(url: url)
+        let file = contents.file
         // One array covers the whole file; every tensor is a view into it.
         let whole = MLXArray(rawPointer: file.base, [file.mappedCount / 2], dtype: .float16) {
             withExtendedLifetime(file) {}
         }
-        var tensors: [String: MLXArray] = [:]
-        for (name, value) in entries where name != "__metadata__" {
-            guard let entry = value as? [String: Any], entry["dtype"] as? String == "F16",
-                let shape = entry["shape"] as? [Int], let offsets = entry["data_offsets"] as? [Int],
-                offsets.count == 2, dataStart + offsets[1] <= file.count,
-                offsets[1] - offsets[0] == shape.reduce(2, *)
-            else { throw invalid }
-            let start = (dataStart + offsets[0]) / 2
-            tensors[name] = whole[start..<(start + shape.reduce(1, *))].reshaped(shape)
+        tensors = try contents.entries.mapValues { entry in
+            guard entry.type == "F16" else {
+                throw IsayError("\(url.path) is not in half precision; run `isay setup --force`")
+            }
+            return whole[(entry.offset / 2)..<(entry.offset / 2 + entry.count)].reshaped(entry.shape)
         }
         eval(Array(tensors.values))
-        self.tensors = tensors
         byteCount = file.mappedCount
     }
 
@@ -48,4 +34,31 @@ package struct Weights {
     }
 
     func has(_ name: String) -> Bool { tensors[name] != nil }
+}
+
+/// A large embedding table of which every text needs only a few rows. They are copied
+/// by the CPU, so the rest of the file never has to be in memory.
+package struct EmbeddingTable {
+    private let file: MappedFile
+    private let entry: SafetensorsFile.Entry
+
+    package init(url: URL) throws {
+        let contents = try SafetensorsFile(url: url)
+        guard contents.entries.count == 1, let entry = contents.entries.values.first,
+            entry.type == "F16", entry.shape.count == 2
+        else { throw IsayError("\(url.path) is not an embedding table; run `isay setup --force`") }
+        (file, self.entry) = (contents.file, entry)
+    }
+
+    /// Embeddings shaped [identifiers, channels].
+    package func callAsFunction(_ identifiers: [Int32]) -> MLXArray {
+        let channels = entry.shape[1]
+        var rows = Data(capacity: identifiers.count * channels * 2)
+        for identifier in identifiers {
+            precondition((0..<entry.shape[0]).contains(Int(identifier)))
+            rows.append(
+                Data(bytes: file.base + entry.offset + Int(identifier) * channels * 2, count: channels * 2))
+        }
+        return MLXArray(rows, [identifiers.count, channels], type: Float16.self)
+    }
 }
