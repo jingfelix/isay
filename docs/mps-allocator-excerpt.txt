@@ -1,0 +1,11 @@
+
+Allocated private heap #21 of size 32.00 MiB (#heaps: 1, current allocated: 194.86 MiB)
+Allocated private buffer #1426 of size 1.03 MiB at 0x1381d3220 from heap #21 (requested: 1.03 MiB, heap: 30.97 MiB, total: 192.00 MiB)
+Allocated private buffer #1431 of size 6.14 MiB at 0x1381832d0 from heap #21 (requested: 6.14 MiB, heap: 24.83 MiB, total: 192.00 MiB)
+Allocated private buffer #1432 of size 12.27 MiB at 0x156f64ea0 from heap #21 (requested: 12.27 MiB, heap: 12.56 MiB, total: 192.00 MiB)
+Allocated private buffer #1433 of size 6.14 MiB at 0x157c1ce50 from heap #21 (requested: 6.14 MiB, heap: 6.42 MiB, total: 192.00 MiB)
+
+Allocated private heap #22 of size 1024.00 MiB (#heaps: 2, current allocated: 1.19 GiB)
+Allocated private buffer #1434 of size 12.28 MiB at 0x157c1d150 from heap #22 (requested: 12.28 MiB, heap: 1011.72 MiB, total: 1.19 GiB)
+Allocated private buffer #1435 of size 12.28 MiB at 0x156f6a150 from heap #22 (requested: 12.28 MiB, heap: 999.44 MiB, total: 1.19 GiB)
+Allocated private buffer #1436 of size 3.94 MiB at 0x156f66f80 from heap #21 (requested: 3.94 MiB, heap: 2.47 MiB, total: 1.19 GiB)

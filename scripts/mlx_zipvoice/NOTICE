@@ -1,0 +1,10 @@
+MLX ZipVoice modules adapted from jishnuvenugopal/LuxTTS-mlx
+https://github.com/jishnuvenugopal/LuxTTS-mlx
+Revision e01a933e5a782589072bab7fbe7e691dd0a3a07b, Apache-2.0.
+Based on ZipVoice by Xiaomi Corp., authors Han Zhu, Wei Kang, Zengwei Yao
+and the k2-fsa contributors.
+Tokenizer and normalizer adapted from k2-fsa/ZipVoice revision
+2f7326fbfe999a3ad179e3f1af82a424d4a62819, Apache-2.0.
+Modified for isay in 2026: strict offline weight conversion, matching Euler
+sampling, controlled precision, Torch-free frontend and 24 kHz Vocos,
+per-step evaluation, and memory benchmark integration.

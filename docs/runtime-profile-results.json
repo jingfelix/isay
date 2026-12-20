@@ -1,0 +1,2739 @@
+{
+  "measured_on": "2026-10-14",
+  "hardware": "Apple M4, 24 GiB RAM, macOS 15.6.1",
+  "torch": "2.8.0",
+  "reference": "same 5.88 second mono reference WAV as previous measurements",
+  "timing_method": "GPU synchronize at phase boundaries; hooks collect actual shapes; separate run samples native counters at a requested 5 ms interval; native MM microbench inputs and weights are prepared before timing; median of 3 batches of 10 iterations",
+  "runs": [
+    {
+      "mode": "int8",
+      "torch": "2.8.0",
+      "steps": 4,
+      "threads": 4,
+      "quantization": {
+        "linear_layers": 289,
+        "fused_layers": 100,
+        "quantized_weight_elements": 135150336
+      },
+      "model_ready": {
+        "rss_bytes": 476266496,
+        "footprint_bytes": 508544056,
+        "peak_footprint_bytes": 525173792,
+        "peak_rss_bytes": 924237824,
+        "mps_tensor_bytes": 138757632,
+        "mps_driver_bytes": 151470080
+      },
+      "stages": [
+        {
+          "stage": "features",
+          "elapsed_seconds": 0.0030170001555234194,
+          "before": {
+            "rss_bytes": 787103744,
+            "footprint_bytes": 1956071224,
+            "peak_footprint_bytes": 1957250872,
+            "peak_rss_bytes": 924237824,
+            "mps_tensor_bytes": 141217280,
+            "mps_driver_bytes": 1319927808
+          },
+          "after": {
+            "rss_bytes": 787103744,
+            "footprint_bytes": 1955841848,
+            "peak_footprint_bytes": 1957250872,
+            "peak_rss_bytes": 924237824,
+            "mps_tensor_bytes": 141217280,
+            "mps_driver_bytes": 1319927808
+          }
+        },
+        {
+          "stage": "zipvoice",
+          "elapsed_seconds": 0.7898876250255853,
+          "before": {
+            "rss_bytes": 787103744,
+            "footprint_bytes": 1955841848,
+            "peak_footprint_bytes": 1957250872,
+            "peak_rss_bytes": 924237824,
+            "mps_tensor_bytes": 141437952,
+            "mps_driver_bytes": 1319927808
+          },
+          "after": {
+            "rss_bytes": 788578304,
+            "footprint_bytes": 1957234488,
+            "peak_footprint_bytes": 1957267256,
+            "peak_rss_bytes": 924237824,
+            "mps_tensor_bytes": 141750016,
+            "mps_driver_bytes": 1319927808
+          }
+        },
+        {
+          "stage": "vocos",
+          "elapsed_seconds": 0.010078083025291562,
+          "before": {
+            "rss_bytes": 788578304,
+            "footprint_bytes": 1957234488,
+            "peak_footprint_bytes": 1957267256,
+            "peak_rss_bytes": 924237824,
+            "mps_tensor_bytes": 141701376,
+            "mps_driver_bytes": 1319927808
+          },
+          "after": {
+            "rss_bytes": 788611072,
+            "footprint_bytes": 1961461560,
+            "peak_footprint_bytes": 1961461560,
+            "peak_rss_bytes": 924237824,
+            "mps_tensor_bytes": 142619904,
+            "mps_driver_bytes": 1319927808
+          }
+        },
+        {
+          "stage": "zipvoice",
+          "elapsed_seconds": 1.7315420829690993,
+          "before": {
+            "rss_bytes": 788611072,
+            "footprint_bytes": 1961461560,
+            "peak_footprint_bytes": 1961461560,
+            "peak_rss_bytes": 924237824,
+            "mps_tensor_bytes": 141357312,
+            "mps_driver_bytes": 1319927808
+          },
+          "after": {
+            "rss_bytes": 800636928,
+            "footprint_bytes": 1957758824,
+            "peak_footprint_bytes": 1961559864,
+            "peak_rss_bytes": 924237824,
+            "mps_tensor_bytes": 142152192,
+            "mps_driver_bytes": 1319976960
+          }
+        },
+        {
+          "stage": "vocos",
+          "elapsed_seconds": 0.03197533404454589,
+          "before": {
+            "rss_bytes": 800636928,
+            "footprint_bytes": 1957758824,
+            "peak_footprint_bytes": 1961559864,
+            "peak_rss_bytes": 924237824,
+            "mps_tensor_bytes": 142620416,
+            "mps_driver_bytes": 1319976960
+          },
+          "after": {
+            "rss_bytes": 800636928,
+            "footprint_bytes": 1968244584,
+            "peak_footprint_bytes": 1968244584,
+            "peak_rss_bytes": 924237824,
+            "mps_tensor_bytes": 155494400,
+            "mps_driver_bytes": 1319976960
+          }
+        }
+      ],
+      "warm_ready": {
+        "rss_bytes": 786776064,
+        "footprint_bytes": 1956972344,
+        "peak_footprint_bytes": 1956972344,
+        "peak_rss_bytes": 924237824,
+        "mps_tensor_bytes": 141217280,
+        "mps_driver_bytes": 1319927808
+      },
+      "timed_result": {
+        "provider": "mps",
+        "sample_rate": 24000,
+        "num_samples": 389632,
+        "duration_seconds": 16.234666666666666,
+        "elapsed_millis": 2583,
+        "rtf": 0.15909169938468984
+      },
+      "after_timed_request": {
+        "rss_bytes": 801898496,
+        "footprint_bytes": 1969522560,
+        "peak_footprint_bytes": 1969522560,
+        "peak_rss_bytes": 924237824,
+        "mps_tensor_bytes": 141136640,
+        "mps_driver_bytes": 1319976960
+      },
+      "linear_shapes": [
+        {
+          "phase": "zipvoice",
+          "m": 886,
+          "n": 1152,
+          "k": 512,
+          "calls": 48
+        },
+        {
+          "phase": "zipvoice",
+          "m": 886,
+          "n": 48,
+          "k": 512,
+          "calls": 48
+        },
+        {
+          "phase": "zipvoice",
+          "m": 886,
+          "n": 512,
+          "k": 48,
+          "calls": 48
+        },
+        {
+          "phase": "zipvoice",
+          "m": 886,
+          "n": 1024,
+          "k": 512,
+          "calls": 48
+        },
+        {
+          "phase": "zipvoice",
+          "m": 886,
+          "n": 512,
+          "k": 512,
+          "calls": 48
+        },
+        {
+          "phase": "zipvoice",
+          "m": 443,
+          "n": 1152,
+          "k": 512,
+          "calls": 48
+        },
+        {
+          "phase": "zipvoice",
+          "m": 443,
+          "n": 48,
+          "k": 512,
+          "calls": 48
+        },
+        {
+          "phase": "zipvoice",
+          "m": 443,
+          "n": 512,
+          "k": 48,
+          "calls": 48
+        },
+        {
+          "phase": "zipvoice",
+          "m": 443,
+          "n": 1024,
+          "k": 512,
+          "calls": 48
+        },
+        {
+          "phase": "zipvoice",
+          "m": 443,
+          "n": 512,
+          "k": 512,
+          "calls": 48
+        },
+        {
+          "phase": "zipvoice",
+          "m": 1740,
+          "n": 1152,
+          "k": 512,
+          "calls": 48
+        },
+        {
+          "phase": "zipvoice",
+          "m": 1740,
+          "n": 48,
+          "k": 512,
+          "calls": 48
+        },
+        {
+          "phase": "zipvoice",
+          "m": 1740,
+          "n": 512,
+          "k": 48,
+          "calls": 48
+        },
+        {
+          "phase": "zipvoice",
+          "m": 1740,
+          "n": 1024,
+          "k": 512,
+          "calls": 48
+        },
+        {
+          "phase": "zipvoice",
+          "m": 1740,
+          "n": 512,
+          "k": 512,
+          "calls": 48
+        },
+        {
+          "phase": "zipvoice",
+          "m": 870,
+          "n": 1152,
+          "k": 512,
+          "calls": 48
+        },
+        {
+          "phase": "zipvoice",
+          "m": 870,
+          "n": 48,
+          "k": 512,
+          "calls": 48
+        },
+        {
+          "phase": "zipvoice",
+          "m": 870,
+          "n": 512,
+          "k": 48,
+          "calls": 48
+        },
+        {
+          "phase": "zipvoice",
+          "m": 870,
+          "n": 1024,
+          "k": 512,
+          "calls": 48
+        },
+        {
+          "phase": "zipvoice",
+          "m": 870,
+          "n": 512,
+          "k": 512,
+          "calls": 48
+        },
+        {
+          "phase": "zipvoice",
+          "m": 1,
+          "n": 512,
+          "k": 192,
+          "calls": 40
+        },
+        {
+          "phase": "zipvoice",
+          "m": 222,
+          "n": 1152,
+          "k": 512,
+          "calls": 32
+        },
+        {
+          "phase": "zipvoice",
+          "m": 222,
+          "n": 48,
+          "k": 512,
+          "calls": 32
+        },
+        {
+          "phase": "zipvoice",
+          "m": 222,
+          "n": 512,
+          "k": 48,
+          "calls": 32
+        },
+        {
+          "phase": "zipvoice",
+          "m": 222,
+          "n": 1024,
+          "k": 512,
+          "calls": 32
+        },
+        {
+          "phase": "zipvoice",
+          "m": 222,
+          "n": 512,
+          "k": 512,
+          "calls": 32
+        },
+        {
+          "phase": "zipvoice",
+          "m": 435,
+          "n": 1152,
+          "k": 512,
+          "calls": 32
+        },
+        {
+          "phase": "zipvoice",
+          "m": 435,
+          "n": 48,
+          "k": 512,
+          "calls": 32
+        },
+        {
+          "phase": "zipvoice",
+          "m": 435,
+          "n": 512,
+          "k": 48,
+          "calls": 32
+        },
+        {
+          "phase": "zipvoice",
+          "m": 435,
+          "n": 1024,
+          "k": 512,
+          "calls": 32
+        },
+        {
+          "phase": "zipvoice",
+          "m": 435,
+          "n": 512,
+          "k": 512,
+          "calls": 32
+        },
+        {
+          "phase": "zipvoice",
+          "m": 886,
+          "n": 272,
+          "k": 512,
+          "calls": 24
+        },
+        {
+          "phase": "zipvoice",
+          "m": 1771,
+          "n": 16,
+          "k": 48,
+          "calls": 24
+        },
+        {
+          "phase": "zipvoice",
+          "m": 886,
+          "n": 512,
+          "k": 1152,
+          "calls": 24
+        },
+        {
+          "phase": "zipvoice",
+          "m": 886,
+          "n": 512,
+          "k": 384,
+          "calls": 24
+        },
+        {
+          "phase": "zipvoice",
+          "m": 886,
+          "n": 1536,
+          "k": 512,
+          "calls": 24
+        },
+        {
+          "phase": "zipvoice",
+          "m": 886,
+          "n": 512,
+          "k": 1536,
+          "calls": 24
+        },
+        {
+          "phase": "zipvoice",
+          "m": 886,
+          "n": 1920,
+          "k": 512,
+          "calls": 24
+        },
+        {
+          "phase": "zipvoice",
+          "m": 886,
+          "n": 512,
+          "k": 1920,
+          "calls": 24
+        },
+        {
+          "phase": "zipvoice",
+          "m": 443,
+          "n": 272,
+          "k": 512,
+          "calls": 24
+        },
+        {
+          "phase": "zipvoice",
+          "m": 885,
+          "n": 16,
+          "k": 48,
+          "calls": 24
+        },
+        {
+          "phase": "zipvoice",
+          "m": 443,
+          "n": 512,
+          "k": 1152,
+          "calls": 24
+        },
+        {
+          "phase": "zipvoice",
+          "m": 443,
+          "n": 512,
+          "k": 384,
+          "calls": 24
+        },
+        {
+          "phase": "zipvoice",
+          "m": 443,
+          "n": 1536,
+          "k": 512,
+          "calls": 24
+        },
+        {
+          "phase": "zipvoice",
+          "m": 443,
+          "n": 512,
+          "k": 1536,
+          "calls": 24
+        },
+        {
+          "phase": "zipvoice",
+          "m": 443,
+          "n": 1920,
+          "k": 512,
+          "calls": 24
+        },
+        {
+          "phase": "zipvoice",
+          "m": 443,
+          "n": 512,
+          "k": 1920,
+          "calls": 24
+        },
+        {
+          "phase": "zipvoice",
+          "m": 1740,
+          "n": 272,
+          "k": 512,
+          "calls": 24
+        },
+        {
+          "phase": "zipvoice",
+          "m": 3479,
+          "n": 16,
+          "k": 48,
+          "calls": 24
+        },
+        {
+          "phase": "zipvoice",
+          "m": 1740,
+          "n": 512,
+          "k": 1152,
+          "calls": 24
+        },
+        {
+          "phase": "zipvoice",
+          "m": 1740,
+          "n": 512,
+          "k": 384,
+          "calls": 24
+        },
+        {
+          "phase": "zipvoice",
+          "m": 1740,
+          "n": 1536,
+          "k": 512,
+          "calls": 24
+        },
+        {
+          "phase": "zipvoice",
+          "m": 1740,
+          "n": 512,
+          "k": 1536,
+          "calls": 24
+        },
+        {
+          "phase": "zipvoice",
+          "m": 1740,
+          "n": 1920,
+          "k": 512,
+          "calls": 24
+        },
+        {
+          "phase": "zipvoice",
+          "m": 1740,
+          "n": 512,
+          "k": 1920,
+          "calls": 24
+        },
+        {
+          "phase": "zipvoice",
+          "m": 870,
+          "n": 272,
+          "k": 512,
+          "calls": 24
+        },
+        {
+          "phase": "zipvoice",
+          "m": 1739,
+          "n": 16,
+          "k": 48,
+          "calls": 24
+        },
+        {
+          "phase": "zipvoice",
+          "m": 870,
+          "n": 512,
+          "k": 1152,
+          "calls": 24
+        },
+        {
+          "phase": "zipvoice",
+          "m": 870,
+          "n": 512,
+          "k": 384,
+          "calls": 24
+        },
+        {
+          "phase": "zipvoice",
+          "m": 870,
+          "n": 1536,
+          "k": 512,
+          "calls": 24
+        },
+        {
+          "phase": "zipvoice",
+          "m": 870,
+          "n": 512,
+          "k": 1536,
+          "calls": 24
+        },
+        {
+          "phase": "zipvoice",
+          "m": 870,
+          "n": 1920,
+          "k": 512,
+          "calls": 24
+        },
+        {
+          "phase": "zipvoice",
+          "m": 870,
+          "n": 512,
+          "k": 1920,
+          "calls": 24
+        },
+        {
+          "phase": "zipvoice",
+          "m": 222,
+          "n": 272,
+          "k": 512,
+          "calls": 16
+        },
+        {
+          "phase": "zipvoice",
+          "m": 443,
+          "n": 16,
+          "k": 48,
+          "calls": 16
+        },
+        {
+          "phase": "zipvoice",
+          "m": 222,
+          "n": 512,
+          "k": 1152,
+          "calls": 16
+        },
+        {
+          "phase": "zipvoice",
+          "m": 222,
+          "n": 512,
+          "k": 384,
+          "calls": 16
+        },
+        {
+          "phase": "zipvoice",
+          "m": 222,
+          "n": 1536,
+          "k": 512,
+          "calls": 16
+        },
+        {
+          "phase": "zipvoice",
+          "m": 222,
+          "n": 512,
+          "k": 1536,
+          "calls": 16
+        },
+        {
+          "phase": "zipvoice",
+          "m": 222,
+          "n": 1920,
+          "k": 512,
+          "calls": 16
+        },
+        {
+          "phase": "zipvoice",
+          "m": 222,
+          "n": 512,
+          "k": 1920,
+          "calls": 16
+        },
+        {
+          "phase": "zipvoice",
+          "m": 435,
+          "n": 272,
+          "k": 512,
+          "calls": 16
+        },
+        {
+          "phase": "zipvoice",
+          "m": 869,
+          "n": 16,
+          "k": 48,
+          "calls": 16
+        },
+        {
+          "phase": "zipvoice",
+          "m": 435,
+          "n": 512,
+          "k": 1152,
+          "calls": 16
+        },
+        {
+          "phase": "zipvoice",
+          "m": 435,
+          "n": 512,
+          "k": 384,
+          "calls": 16
+        },
+        {
+          "phase": "zipvoice",
+          "m": 435,
+          "n": 1536,
+          "k": 512,
+          "calls": 16
+        },
+        {
+          "phase": "zipvoice",
+          "m": 435,
+          "n": 512,
+          "k": 1536,
+          "calls": 16
+        },
+        {
+          "phase": "zipvoice",
+          "m": 435,
+          "n": 1920,
+          "k": 512,
+          "calls": 16
+        },
+        {
+          "phase": "zipvoice",
+          "m": 435,
+          "n": 512,
+          "k": 1920,
+          "calls": 16
+        },
+        {
+          "phase": "zipvoice",
+          "m": 83,
+          "n": 384,
+          "k": 192,
+          "calls": 12
+        },
+        {
+          "phase": "zipvoice",
+          "m": 162,
+          "n": 384,
+          "k": 192,
+          "calls": 12
+        },
+        {
+          "phase": "zipvoice",
+          "m": 83,
+          "n": 192,
+          "k": 192,
+          "calls": 9
+        },
+        {
+          "phase": "zipvoice",
+          "m": 162,
+          "n": 192,
+          "k": 192,
+          "calls": 9
+        },
+        {
+          "phase": "zipvoice",
+          "m": 83,
+          "n": 48,
+          "k": 192,
+          "calls": 8
+        },
+        {
+          "phase": "zipvoice",
+          "m": 83,
+          "n": 192,
+          "k": 48,
+          "calls": 8
+        },
+        {
+          "phase": "zipvoice",
+          "m": 1,
+          "n": 192,
+          "k": 192,
+          "calls": 8
+        },
+        {
+          "phase": "zipvoice",
+          "m": 1,
+          "n": 384,
+          "k": 192,
+          "calls": 8
+        },
+        {
+          "phase": "zipvoice",
+          "m": 1,
+          "n": 192,
+          "k": 384,
+          "calls": 8
+        },
+        {
+          "phase": "vocos",
+          "m": 335,
+          "n": 1536,
+          "k": 512,
+          "calls": 8
+        },
+        {
+          "phase": "vocos",
+          "m": 335,
+          "n": 512,
+          "k": 1536,
+          "calls": 8
+        },
+        {
+          "phase": "zipvoice",
+          "m": 162,
+          "n": 48,
+          "k": 192,
+          "calls": 8
+        },
+        {
+          "phase": "zipvoice",
+          "m": 162,
+          "n": 192,
+          "k": 48,
+          "calls": 8
+        },
+        {
+          "phase": "vocos",
+          "m": 1189,
+          "n": 1536,
+          "k": 512,
+          "calls": 8
+        },
+        {
+          "phase": "vocos",
+          "m": 1189,
+          "n": 512,
+          "k": 1536,
+          "calls": 8
+        },
+        {
+          "phase": "zipvoice",
+          "m": 83,
+          "n": 272,
+          "k": 192,
+          "calls": 4
+        },
+        {
+          "phase": "zipvoice",
+          "m": 165,
+          "n": 16,
+          "k": 48,
+          "calls": 4
+        },
+        {
+          "phase": "zipvoice",
+          "m": 83,
+          "n": 192,
+          "k": 384,
+          "calls": 4
+        },
+        {
+          "phase": "zipvoice",
+          "m": 83,
+          "n": 432,
+          "k": 192,
+          "calls": 4
+        },
+        {
+          "phase": "zipvoice",
+          "m": 83,
+          "n": 192,
+          "k": 144,
+          "calls": 4
+        },
+        {
+          "phase": "zipvoice",
+          "m": 83,
+          "n": 512,
+          "k": 192,
+          "calls": 4
+        },
+        {
+          "phase": "zipvoice",
+          "m": 83,
+          "n": 192,
+          "k": 512,
+          "calls": 4
+        },
+        {
+          "phase": "zipvoice",
+          "m": 83,
+          "n": 640,
+          "k": 192,
+          "calls": 4
+        },
+        {
+          "phase": "zipvoice",
+          "m": 83,
+          "n": 192,
+          "k": 640,
+          "calls": 4
+        },
+        {
+          "phase": "zipvoice",
+          "m": 886,
+          "n": 512,
+          "k": 300,
+          "calls": 4
+        },
+        {
+          "phase": "zipvoice",
+          "m": 886,
+          "n": 100,
+          "k": 512,
+          "calls": 4
+        },
+        {
+          "phase": "zipvoice",
+          "m": 162,
+          "n": 272,
+          "k": 192,
+          "calls": 4
+        },
+        {
+          "phase": "zipvoice",
+          "m": 323,
+          "n": 16,
+          "k": 48,
+          "calls": 4
+        },
+        {
+          "phase": "zipvoice",
+          "m": 162,
+          "n": 192,
+          "k": 384,
+          "calls": 4
+        },
+        {
+          "phase": "zipvoice",
+          "m": 162,
+          "n": 432,
+          "k": 192,
+          "calls": 4
+        },
+        {
+          "phase": "zipvoice",
+          "m": 162,
+          "n": 192,
+          "k": 144,
+          "calls": 4
+        },
+        {
+          "phase": "zipvoice",
+          "m": 162,
+          "n": 512,
+          "k": 192,
+          "calls": 4
+        },
+        {
+          "phase": "zipvoice",
+          "m": 162,
+          "n": 192,
+          "k": 512,
+          "calls": 4
+        },
+        {
+          "phase": "zipvoice",
+          "m": 162,
+          "n": 640,
+          "k": 192,
+          "calls": 4
+        },
+        {
+          "phase": "zipvoice",
+          "m": 162,
+          "n": 192,
+          "k": 640,
+          "calls": 4
+        },
+        {
+          "phase": "zipvoice",
+          "m": 1740,
+          "n": 512,
+          "k": 300,
+          "calls": 4
+        },
+        {
+          "phase": "zipvoice",
+          "m": 1740,
+          "n": 100,
+          "k": 512,
+          "calls": 4
+        },
+        {
+          "phase": "zipvoice",
+          "m": 83,
+          "n": 100,
+          "k": 192,
+          "calls": 1
+        },
+        {
+          "phase": "vocos",
+          "m": 335,
+          "n": 1026,
+          "k": 512,
+          "calls": 1
+        },
+        {
+          "phase": "zipvoice",
+          "m": 162,
+          "n": 100,
+          "k": 192,
+          "calls": 1
+        },
+        {
+          "phase": "vocos",
+          "m": 1189,
+          "n": 1026,
+          "k": 512,
+          "calls": 1
+        }
+      ],
+      "linear_input_dtypes": [
+        {
+          "phase": "zipvoice",
+          "dtype": "torch.float16",
+          "calls": 524
+        },
+        {
+          "phase": "zipvoice",
+          "dtype": "torch.float32",
+          "calls": 2008
+        },
+        {
+          "phase": "vocos",
+          "dtype": "torch.float32",
+          "calls": 18
+        },
+        {
+          "phase": "vocos",
+          "dtype": "torch.float16",
+          "calls": 16
+        }
+      ],
+      "linear_input_contiguity": [
+        {
+          "phase": "zipvoice",
+          "contiguous": true,
+          "calls": 2260
+        },
+        {
+          "phase": "zipvoice",
+          "contiguous": false,
+          "calls": 272
+        },
+        {
+          "phase": "vocos",
+          "contiguous": true,
+          "calls": 34
+        }
+      ],
+      "large_outputs": [
+        {
+          "module": "zipvoice.fm_decoder.encoders.0.layers.0.self_attn_weights",
+          "bytes": 48441600,
+          "shape": [
+            4,
+            1,
+            1740,
+            1740
+          ],
+          "dtype": "torch.float32"
+        },
+        {
+          "module": "zipvoice.fm_decoder.encoders.0.layers.1.self_attn_weights",
+          "bytes": 48441600,
+          "shape": [
+            4,
+            1,
+            1740,
+            1740
+          ],
+          "dtype": "torch.float32"
+        },
+        {
+          "module": "zipvoice.fm_decoder.encoders.4.layers.0.self_attn_weights",
+          "bytes": 48441600,
+          "shape": [
+            4,
+            1,
+            1740,
+            1740
+          ],
+          "dtype": "torch.float32"
+        },
+        {
+          "module": "zipvoice.fm_decoder.encoders.4.layers.1.self_attn_weights",
+          "bytes": 48441600,
+          "shape": [
+            4,
+            1,
+            1740,
+            1740
+          ],
+          "dtype": "torch.float32"
+        },
+        {
+          "module": "zipvoice.fm_decoder.encoders.4.layers.2.self_attn_weights",
+          "bytes": 48441600,
+          "shape": [
+            4,
+            1,
+            1740,
+            1740
+          ],
+          "dtype": "torch.float32"
+        },
+        {
+          "module": "zipvoice.fm_decoder.encoders.4.layers.3.self_attn_weights",
+          "bytes": 48441600,
+          "shape": [
+            4,
+            1,
+            1740,
+            1740
+          ],
+          "dtype": "torch.float32"
+        },
+        {
+          "module": "zipvoice.fm_decoder.encoders.1.encoder.layers.0.self_attn_weights",
+          "bytes": 12110400,
+          "shape": [
+            4,
+            1,
+            870,
+            870
+          ],
+          "dtype": "torch.float32"
+        },
+        {
+          "module": "zipvoice.fm_decoder.encoders.1.encoder.layers.1.self_attn_weights",
+          "bytes": 12110400,
+          "shape": [
+            4,
+            1,
+            870,
+            870
+          ],
+          "dtype": "torch.float32"
+        },
+        {
+          "module": "zipvoice.fm_decoder.encoders.3.encoder.layers.0.self_attn_weights",
+          "bytes": 12110400,
+          "shape": [
+            4,
+            1,
+            870,
+            870
+          ],
+          "dtype": "torch.float32"
+        },
+        {
+          "module": "zipvoice.fm_decoder.encoders.3.encoder.layers.1.self_attn_weights",
+          "bytes": 12110400,
+          "shape": [
+            4,
+            1,
+            870,
+            870
+          ],
+          "dtype": "torch.float32"
+        },
+        {
+          "module": "zipvoice.fm_decoder.encoders.3.encoder.layers.2.self_attn_weights",
+          "bytes": 12110400,
+          "shape": [
+            4,
+            1,
+            870,
+            870
+          ],
+          "dtype": "torch.float32"
+        },
+        {
+          "module": "zipvoice.fm_decoder.encoders.3.encoder.layers.3.self_attn_weights",
+          "bytes": 12110400,
+          "shape": [
+            4,
+            1,
+            870,
+            870
+          ],
+          "dtype": "torch.float32"
+        }
+      ],
+      "sampled_result": {
+        "provider": "mps",
+        "sample_rate": 24000,
+        "num_samples": 389632,
+        "duration_seconds": 16.234666666666666,
+        "elapsed_millis": 2565,
+        "rtf": 0.1580073787621498
+      },
+      "memory_sampling": {
+        "interval_ms": 5,
+        "samples": 384,
+        "peaks": {
+          "rss_bytes": 807796736,
+          "footprint_bytes": 1977010072,
+          "peak_footprint_bytes": 1977010072,
+          "peak_rss_bytes": 924237824,
+          "mps_tensor_bytes": 332827904,
+          "mps_driver_bytes": 1321205760
+        },
+        "errors": []
+      },
+      "after_sampled_request": {
+        "rss_bytes": 807796736,
+        "footprint_bytes": 1974552472,
+        "peak_footprint_bytes": 1977010072,
+        "peak_rss_bytes": 924237824,
+        "mps_tensor_bytes": 141136640,
+        "mps_driver_bytes": 1319976960
+      },
+      "after_empty_cache": {
+        "rss_bytes": 807796736,
+        "footprint_bytes": 1949370240,
+        "peak_footprint_bytes": 1977010072,
+        "peak_rss_bytes": 924237824,
+        "mps_tensor_bytes": 141136640,
+        "mps_driver_bytes": 179126272
+      },
+      "one_second_after_empty_cache": {
+        "rss_bytes": 807780352,
+        "footprint_bytes": 833439616,
+        "peak_footprint_bytes": 1977010072,
+        "peak_rss_bytes": 924237824,
+        "mps_tensor_bytes": 141136640,
+        "mps_driver_bytes": 179126272
+      },
+      "microbenchmarks": [
+        {
+          "m": 1740,
+          "n": 1152,
+          "k": 512,
+          "production_calls": 48,
+          "timings": {
+            "int8": {
+              "wall_ms": 1.0254250140860677,
+              "event_ms": 1.0183290999999999
+            },
+            "int4": {
+              "wall_ms": 4.009612509980798,
+              "event_ms": 4.0025667
+            },
+            "fp16": {
+              "wall_ms": 0.6841541966423392,
+              "event_ms": 0.6774916999999999
+            }
+          }
+        },
+        {
+          "m": 1740,
+          "n": 1024,
+          "k": 512,
+          "production_calls": 48,
+          "timings": {
+            "int8": {
+              "wall_ms": 0.6656916113570333,
+              "event_ms": 0.6587875
+            },
+            "int4": {
+              "wall_ms": 3.527925000526011,
+              "event_ms": 3.5198667
+            },
+            "fp16": {
+              "wall_ms": 0.6367042195051908,
+              "event_ms": 0.6317834
+            }
+          }
+        },
+        {
+          "m": 1740,
+          "n": 1920,
+          "k": 512,
+          "production_calls": 24,
+          "timings": {
+            "int8": {
+              "wall_ms": 1.2129457900300622,
+              "event_ms": 1.2038708
+            },
+            "int4": {
+              "wall_ms": 6.612400012090802,
+              "event_ms": 6.6043375
+            },
+            "fp16": {
+              "wall_ms": 1.1326167033985257,
+              "event_ms": 1.1684125
+            }
+          }
+        },
+        {
+          "m": 1740,
+          "n": 512,
+          "k": 1920,
+          "production_calls": 24,
+          "timings": {
+            "int8": {
+              "wall_ms": 1.1325499974191189,
+              "event_ms": 1.1268875
+            },
+            "int4": {
+              "wall_ms": 6.166745792143047,
+              "event_ms": 6.1598166
+            },
+            "fp16": {
+              "wall_ms": 1.1715875007212162,
+              "event_ms": 1.1654292
+            }
+          }
+        },
+        {
+          "m": 1740,
+          "n": 1536,
+          "k": 512,
+          "production_calls": 24,
+          "timings": {
+            "int8": {
+              "wall_ms": 1.0179375065490603,
+              "event_ms": 1.0112292
+            },
+            "int4": {
+              "wall_ms": 5.395895894616842,
+              "event_ms": 5.3873458
+            },
+            "fp16": {
+              "wall_ms": 0.9021249832585454,
+              "event_ms": 0.8955874999999999
+            }
+          }
+        },
+        {
+          "m": 1,
+          "n": 1152,
+          "k": 512,
+          "production_calls": 0,
+          "timings": {
+            "int8": {
+              "wall_ms": 0.07355830166488886,
+              "event_ms": 0.0668208
+            },
+            "int4": {
+              "wall_ms": 0.0274124788120389,
+              "event_ms": 0.0222792
+            },
+            "fp16": {
+              "wall_ms": 0.032408302649855614,
+              "event_ms": 0.027041699999999995
+            }
+          }
+        }
+      ]
+    },
+    {
+      "mode": "int4",
+      "torch": "2.8.0",
+      "steps": 4,
+      "threads": 4,
+      "quantization": {
+        "linear_layers": 289,
+        "fused_layers": 100,
+        "quantized_weight_elements": 135150336
+      },
+      "model_ready": {
+        "rss_bytes": 487915520,
+        "footprint_bytes": 478790640,
+        "peak_footprint_bytes": 509100992,
+        "peak_rss_bytes": 933134336,
+        "mps_tensor_bytes": 114309376,
+        "mps_driver_bytes": 126320640
+      },
+      "stages": [
+        {
+          "stage": "features",
+          "elapsed_seconds": 0.0017592499498277903,
+          "before": {
+            "rss_bytes": 794083328,
+            "footprint_bytes": 1927382696,
+            "peak_footprint_bytes": 1927382696,
+            "peak_rss_bytes": 933134336,
+            "mps_tensor_bytes": 116769024,
+            "mps_driver_bytes": 1294761984
+          },
+          "after": {
+            "rss_bytes": 794083328,
+            "footprint_bytes": 1926514344,
+            "peak_footprint_bytes": 1927382696,
+            "peak_rss_bytes": 933134336,
+            "mps_tensor_bytes": 116769024,
+            "mps_driver_bytes": 1294761984
+          }
+        },
+        {
+          "stage": "zipvoice",
+          "elapsed_seconds": 1.7081772082019597,
+          "before": {
+            "rss_bytes": 794083328,
+            "footprint_bytes": 1926743720,
+            "peak_footprint_bytes": 1927382696,
+            "peak_rss_bytes": 933134336,
+            "mps_tensor_bytes": 116989696,
+            "mps_driver_bytes": 1294761984
+          },
+          "after": {
+            "rss_bytes": 795869184,
+            "footprint_bytes": 1915160232,
+            "peak_footprint_bytes": 1928316584,
+            "peak_rss_bytes": 933134336,
+            "mps_tensor_bytes": 117301760,
+            "mps_driver_bytes": 1290567680
+          }
+        },
+        {
+          "stage": "vocos",
+          "elapsed_seconds": 0.02884358400478959,
+          "before": {
+            "rss_bytes": 795869184,
+            "footprint_bytes": 1915160232,
+            "peak_footprint_bytes": 1928316584,
+            "peak_rss_bytes": 933134336,
+            "mps_tensor_bytes": 117253120,
+            "mps_driver_bytes": 1290567680
+          },
+          "after": {
+            "rss_bytes": 795885568,
+            "footprint_bytes": 1927759528,
+            "peak_footprint_bytes": 1928316584,
+            "peak_rss_bytes": 933134336,
+            "mps_tensor_bytes": 118171648,
+            "mps_driver_bytes": 1290567680
+          }
+        },
+        {
+          "stage": "zipvoice",
+          "elapsed_seconds": 3.280892124865204,
+          "before": {
+            "rss_bytes": 796278784,
+            "footprint_bytes": 1928169152,
+            "peak_footprint_bytes": 1928316584,
+            "peak_rss_bytes": 933134336,
+            "mps_tensor_bytes": 116909056,
+            "mps_driver_bytes": 1290567680
+          },
+          "after": {
+            "rss_bytes": 796901376,
+            "footprint_bytes": 1917175488,
+            "peak_footprint_bytes": 1929201344,
+            "peak_rss_bytes": 933134336,
+            "mps_tensor_bytes": 117703936,
+            "mps_driver_bytes": 1290567680
+          }
+        },
+        {
+          "stage": "vocos",
+          "elapsed_seconds": 0.07272308296523988,
+          "before": {
+            "rss_bytes": 796901376,
+            "footprint_bytes": 1917175488,
+            "peak_footprint_bytes": 1929201344,
+            "peak_rss_bytes": 933134336,
+            "mps_tensor_bytes": 118172160,
+            "mps_driver_bytes": 1290567680
+          },
+          "after": {
+            "rss_bytes": 796901376,
+            "footprint_bytes": 1929758400,
+            "peak_footprint_bytes": 1929758400,
+            "peak_rss_bytes": 933134336,
+            "mps_tensor_bytes": 131046144,
+            "mps_driver_bytes": 1290567680
+          }
+        }
+      ],
+      "warm_ready": {
+        "rss_bytes": 793739264,
+        "footprint_bytes": 1927038632,
+        "peak_footprint_bytes": 1927038632,
+        "peak_rss_bytes": 933134336,
+        "mps_tensor_bytes": 116769024,
+        "mps_driver_bytes": 1294761984
+      },
+      "timed_result": {
+        "provider": "mps",
+        "sample_rate": 24000,
+        "num_samples": 389632,
+        "duration_seconds": 16.234666666666666,
+        "elapsed_millis": 5105,
+        "rtf": 0.31446947632765926
+      },
+      "after_timed_request": {
+        "rss_bytes": 796901376,
+        "footprint_bytes": 1930987200,
+        "peak_footprint_bytes": 1930987200,
+        "peak_rss_bytes": 933134336,
+        "mps_tensor_bytes": 116688384,
+        "mps_driver_bytes": 1290567680
+      },
+      "linear_shapes": [
+        {
+          "phase": "zipvoice",
+          "m": 886,
+          "n": 1152,
+          "k": 512,
+          "calls": 48
+        },
+        {
+          "phase": "zipvoice",
+          "m": 886,
+          "n": 48,
+          "k": 512,
+          "calls": 48
+        },
+        {
+          "phase": "zipvoice",
+          "m": 886,
+          "n": 512,
+          "k": 48,
+          "calls": 48
+        },
+        {
+          "phase": "zipvoice",
+          "m": 886,
+          "n": 1024,
+          "k": 512,
+          "calls": 48
+        },
+        {
+          "phase": "zipvoice",
+          "m": 886,
+          "n": 512,
+          "k": 512,
+          "calls": 48
+        },
+        {
+          "phase": "zipvoice",
+          "m": 443,
+          "n": 1152,
+          "k": 512,
+          "calls": 48
+        },
+        {
+          "phase": "zipvoice",
+          "m": 443,
+          "n": 48,
+          "k": 512,
+          "calls": 48
+        },
+        {
+          "phase": "zipvoice",
+          "m": 443,
+          "n": 512,
+          "k": 48,
+          "calls": 48
+        },
+        {
+          "phase": "zipvoice",
+          "m": 443,
+          "n": 1024,
+          "k": 512,
+          "calls": 48
+        },
+        {
+          "phase": "zipvoice",
+          "m": 443,
+          "n": 512,
+          "k": 512,
+          "calls": 48
+        },
+        {
+          "phase": "zipvoice",
+          "m": 1740,
+          "n": 1152,
+          "k": 512,
+          "calls": 48
+        },
+        {
+          "phase": "zipvoice",
+          "m": 1740,
+          "n": 48,
+          "k": 512,
+          "calls": 48
+        },
+        {
+          "phase": "zipvoice",
+          "m": 1740,
+          "n": 512,
+          "k": 48,
+          "calls": 48
+        },
+        {
+          "phase": "zipvoice",
+          "m": 1740,
+          "n": 1024,
+          "k": 512,
+          "calls": 48
+        },
+        {
+          "phase": "zipvoice",
+          "m": 1740,
+          "n": 512,
+          "k": 512,
+          "calls": 48
+        },
+        {
+          "phase": "zipvoice",
+          "m": 870,
+          "n": 1152,
+          "k": 512,
+          "calls": 48
+        },
+        {
+          "phase": "zipvoice",
+          "m": 870,
+          "n": 48,
+          "k": 512,
+          "calls": 48
+        },
+        {
+          "phase": "zipvoice",
+          "m": 870,
+          "n": 512,
+          "k": 48,
+          "calls": 48
+        },
+        {
+          "phase": "zipvoice",
+          "m": 870,
+          "n": 1024,
+          "k": 512,
+          "calls": 48
+        },
+        {
+          "phase": "zipvoice",
+          "m": 870,
+          "n": 512,
+          "k": 512,
+          "calls": 48
+        },
+        {
+          "phase": "zipvoice",
+          "m": 1,
+          "n": 512,
+          "k": 192,
+          "calls": 40
+        },
+        {
+          "phase": "zipvoice",
+          "m": 222,
+          "n": 1152,
+          "k": 512,
+          "calls": 32
+        },
+        {
+          "phase": "zipvoice",
+          "m": 222,
+          "n": 48,
+          "k": 512,
+          "calls": 32
+        },
+        {
+          "phase": "zipvoice",
+          "m": 222,
+          "n": 512,
+          "k": 48,
+          "calls": 32
+        },
+        {
+          "phase": "zipvoice",
+          "m": 222,
+          "n": 1024,
+          "k": 512,
+          "calls": 32
+        },
+        {
+          "phase": "zipvoice",
+          "m": 222,
+          "n": 512,
+          "k": 512,
+          "calls": 32
+        },
+        {
+          "phase": "zipvoice",
+          "m": 435,
+          "n": 1152,
+          "k": 512,
+          "calls": 32
+        },
+        {
+          "phase": "zipvoice",
+          "m": 435,
+          "n": 48,
+          "k": 512,
+          "calls": 32
+        },
+        {
+          "phase": "zipvoice",
+          "m": 435,
+          "n": 512,
+          "k": 48,
+          "calls": 32
+        },
+        {
+          "phase": "zipvoice",
+          "m": 435,
+          "n": 1024,
+          "k": 512,
+          "calls": 32
+        },
+        {
+          "phase": "zipvoice",
+          "m": 435,
+          "n": 512,
+          "k": 512,
+          "calls": 32
+        },
+        {
+          "phase": "zipvoice",
+          "m": 886,
+          "n": 272,
+          "k": 512,
+          "calls": 24
+        },
+        {
+          "phase": "zipvoice",
+          "m": 1771,
+          "n": 16,
+          "k": 48,
+          "calls": 24
+        },
+        {
+          "phase": "zipvoice",
+          "m": 886,
+          "n": 512,
+          "k": 1152,
+          "calls": 24
+        },
+        {
+          "phase": "zipvoice",
+          "m": 886,
+          "n": 512,
+          "k": 384,
+          "calls": 24
+        },
+        {
+          "phase": "zipvoice",
+          "m": 886,
+          "n": 1536,
+          "k": 512,
+          "calls": 24
+        },
+        {
+          "phase": "zipvoice",
+          "m": 886,
+          "n": 512,
+          "k": 1536,
+          "calls": 24
+        },
+        {
+          "phase": "zipvoice",
+          "m": 886,
+          "n": 1920,
+          "k": 512,
+          "calls": 24
+        },
+        {
+          "phase": "zipvoice",
+          "m": 886,
+          "n": 512,
+          "k": 1920,
+          "calls": 24
+        },
+        {
+          "phase": "zipvoice",
+          "m": 443,
+          "n": 272,
+          "k": 512,
+          "calls": 24
+        },
+        {
+          "phase": "zipvoice",
+          "m": 885,
+          "n": 16,
+          "k": 48,
+          "calls": 24
+        },
+        {
+          "phase": "zipvoice",
+          "m": 443,
+          "n": 512,
+          "k": 1152,
+          "calls": 24
+        },
+        {
+          "phase": "zipvoice",
+          "m": 443,
+          "n": 512,
+          "k": 384,
+          "calls": 24
+        },
+        {
+          "phase": "zipvoice",
+          "m": 443,
+          "n": 1536,
+          "k": 512,
+          "calls": 24
+        },
+        {
+          "phase": "zipvoice",
+          "m": 443,
+          "n": 512,
+          "k": 1536,
+          "calls": 24
+        },
+        {
+          "phase": "zipvoice",
+          "m": 443,
+          "n": 1920,
+          "k": 512,
+          "calls": 24
+        },
+        {
+          "phase": "zipvoice",
+          "m": 443,
+          "n": 512,
+          "k": 1920,
+          "calls": 24
+        },
+        {
+          "phase": "zipvoice",
+          "m": 1740,
+          "n": 272,
+          "k": 512,
+          "calls": 24
+        },
+        {
+          "phase": "zipvoice",
+          "m": 3479,
+          "n": 16,
+          "k": 48,
+          "calls": 24
+        },
+        {
+          "phase": "zipvoice",
+          "m": 1740,
+          "n": 512,
+          "k": 1152,
+          "calls": 24
+        },
+        {
+          "phase": "zipvoice",
+          "m": 1740,
+          "n": 512,
+          "k": 384,
+          "calls": 24
+        },
+        {
+          "phase": "zipvoice",
+          "m": 1740,
+          "n": 1536,
+          "k": 512,
+          "calls": 24
+        },
+        {
+          "phase": "zipvoice",
+          "m": 1740,
+          "n": 512,
+          "k": 1536,
+          "calls": 24
+        },
+        {
+          "phase": "zipvoice",
+          "m": 1740,
+          "n": 1920,
+          "k": 512,
+          "calls": 24
+        },
+        {
+          "phase": "zipvoice",
+          "m": 1740,
+          "n": 512,
+          "k": 1920,
+          "calls": 24
+        },
+        {
+          "phase": "zipvoice",
+          "m": 870,
+          "n": 272,
+          "k": 512,
+          "calls": 24
+        },
+        {
+          "phase": "zipvoice",
+          "m": 1739,
+          "n": 16,
+          "k": 48,
+          "calls": 24
+        },
+        {
+          "phase": "zipvoice",
+          "m": 870,
+          "n": 512,
+          "k": 1152,
+          "calls": 24
+        },
+        {
+          "phase": "zipvoice",
+          "m": 870,
+          "n": 512,
+          "k": 384,
+          "calls": 24
+        },
+        {
+          "phase": "zipvoice",
+          "m": 870,
+          "n": 1536,
+          "k": 512,
+          "calls": 24
+        },
+        {
+          "phase": "zipvoice",
+          "m": 870,
+          "n": 512,
+          "k": 1536,
+          "calls": 24
+        },
+        {
+          "phase": "zipvoice",
+          "m": 870,
+          "n": 1920,
+          "k": 512,
+          "calls": 24
+        },
+        {
+          "phase": "zipvoice",
+          "m": 870,
+          "n": 512,
+          "k": 1920,
+          "calls": 24
+        },
+        {
+          "phase": "zipvoice",
+          "m": 222,
+          "n": 272,
+          "k": 512,
+          "calls": 16
+        },
+        {
+          "phase": "zipvoice",
+          "m": 443,
+          "n": 16,
+          "k": 48,
+          "calls": 16
+        },
+        {
+          "phase": "zipvoice",
+          "m": 222,
+          "n": 512,
+          "k": 1152,
+          "calls": 16
+        },
+        {
+          "phase": "zipvoice",
+          "m": 222,
+          "n": 512,
+          "k": 384,
+          "calls": 16
+        },
+        {
+          "phase": "zipvoice",
+          "m": 222,
+          "n": 1536,
+          "k": 512,
+          "calls": 16
+        },
+        {
+          "phase": "zipvoice",
+          "m": 222,
+          "n": 512,
+          "k": 1536,
+          "calls": 16
+        },
+        {
+          "phase": "zipvoice",
+          "m": 222,
+          "n": 1920,
+          "k": 512,
+          "calls": 16
+        },
+        {
+          "phase": "zipvoice",
+          "m": 222,
+          "n": 512,
+          "k": 1920,
+          "calls": 16
+        },
+        {
+          "phase": "zipvoice",
+          "m": 435,
+          "n": 272,
+          "k": 512,
+          "calls": 16
+        },
+        {
+          "phase": "zipvoice",
+          "m": 869,
+          "n": 16,
+          "k": 48,
+          "calls": 16
+        },
+        {
+          "phase": "zipvoice",
+          "m": 435,
+          "n": 512,
+          "k": 1152,
+          "calls": 16
+        },
+        {
+          "phase": "zipvoice",
+          "m": 435,
+          "n": 512,
+          "k": 384,
+          "calls": 16
+        },
+        {
+          "phase": "zipvoice",
+          "m": 435,
+          "n": 1536,
+          "k": 512,
+          "calls": 16
+        },
+        {
+          "phase": "zipvoice",
+          "m": 435,
+          "n": 512,
+          "k": 1536,
+          "calls": 16
+        },
+        {
+          "phase": "zipvoice",
+          "m": 435,
+          "n": 1920,
+          "k": 512,
+          "calls": 16
+        },
+        {
+          "phase": "zipvoice",
+          "m": 435,
+          "n": 512,
+          "k": 1920,
+          "calls": 16
+        },
+        {
+          "phase": "zipvoice",
+          "m": 83,
+          "n": 384,
+          "k": 192,
+          "calls": 12
+        },
+        {
+          "phase": "zipvoice",
+          "m": 162,
+          "n": 384,
+          "k": 192,
+          "calls": 12
+        },
+        {
+          "phase": "zipvoice",
+          "m": 83,
+          "n": 192,
+          "k": 192,
+          "calls": 9
+        },
+        {
+          "phase": "zipvoice",
+          "m": 162,
+          "n": 192,
+          "k": 192,
+          "calls": 9
+        },
+        {
+          "phase": "zipvoice",
+          "m": 83,
+          "n": 48,
+          "k": 192,
+          "calls": 8
+        },
+        {
+          "phase": "zipvoice",
+          "m": 83,
+          "n": 192,
+          "k": 48,
+          "calls": 8
+        },
+        {
+          "phase": "zipvoice",
+          "m": 1,
+          "n": 192,
+          "k": 192,
+          "calls": 8
+        },
+        {
+          "phase": "zipvoice",
+          "m": 1,
+          "n": 384,
+          "k": 192,
+          "calls": 8
+        },
+        {
+          "phase": "zipvoice",
+          "m": 1,
+          "n": 192,
+          "k": 384,
+          "calls": 8
+        },
+        {
+          "phase": "vocos",
+          "m": 335,
+          "n": 1536,
+          "k": 512,
+          "calls": 8
+        },
+        {
+          "phase": "vocos",
+          "m": 335,
+          "n": 512,
+          "k": 1536,
+          "calls": 8
+        },
+        {
+          "phase": "zipvoice",
+          "m": 162,
+          "n": 48,
+          "k": 192,
+          "calls": 8
+        },
+        {
+          "phase": "zipvoice",
+          "m": 162,
+          "n": 192,
+          "k": 48,
+          "calls": 8
+        },
+        {
+          "phase": "vocos",
+          "m": 1189,
+          "n": 1536,
+          "k": 512,
+          "calls": 8
+        },
+        {
+          "phase": "vocos",
+          "m": 1189,
+          "n": 512,
+          "k": 1536,
+          "calls": 8
+        },
+        {
+          "phase": "zipvoice",
+          "m": 83,
+          "n": 272,
+          "k": 192,
+          "calls": 4
+        },
+        {
+          "phase": "zipvoice",
+          "m": 165,
+          "n": 16,
+          "k": 48,
+          "calls": 4
+        },
+        {
+          "phase": "zipvoice",
+          "m": 83,
+          "n": 192,
+          "k": 384,
+          "calls": 4
+        },
+        {
+          "phase": "zipvoice",
+          "m": 83,
+          "n": 432,
+          "k": 192,
+          "calls": 4
+        },
+        {
+          "phase": "zipvoice",
+          "m": 83,
+          "n": 192,
+          "k": 144,
+          "calls": 4
+        },
+        {
+          "phase": "zipvoice",
+          "m": 83,
+          "n": 512,
+          "k": 192,
+          "calls": 4
+        },
+        {
+          "phase": "zipvoice",
+          "m": 83,
+          "n": 192,
+          "k": 512,
+          "calls": 4
+        },
+        {
+          "phase": "zipvoice",
+          "m": 83,
+          "n": 640,
+          "k": 192,
+          "calls": 4
+        },
+        {
+          "phase": "zipvoice",
+          "m": 83,
+          "n": 192,
+          "k": 640,
+          "calls": 4
+        },
+        {
+          "phase": "zipvoice",
+          "m": 886,
+          "n": 512,
+          "k": 300,
+          "calls": 4
+        },
+        {
+          "phase": "zipvoice",
+          "m": 886,
+          "n": 100,
+          "k": 512,
+          "calls": 4
+        },
+        {
+          "phase": "zipvoice",
+          "m": 162,
+          "n": 272,
+          "k": 192,
+          "calls": 4
+        },
+        {
+          "phase": "zipvoice",
+          "m": 323,
+          "n": 16,
+          "k": 48,
+          "calls": 4
+        },
+        {
+          "phase": "zipvoice",
+          "m": 162,
+          "n": 192,
+          "k": 384,
+          "calls": 4
+        },
+        {
+          "phase": "zipvoice",
+          "m": 162,
+          "n": 432,
+          "k": 192,
+          "calls": 4
+        },
+        {
+          "phase": "zipvoice",
+          "m": 162,
+          "n": 192,
+          "k": 144,
+          "calls": 4
+        },
+        {
+          "phase": "zipvoice",
+          "m": 162,
+          "n": 512,
+          "k": 192,
+          "calls": 4
+        },
+        {
+          "phase": "zipvoice",
+          "m": 162,
+          "n": 192,
+          "k": 512,
+          "calls": 4
+        },
+        {
+          "phase": "zipvoice",
+          "m": 162,
+          "n": 640,
+          "k": 192,
+          "calls": 4
+        },
+        {
+          "phase": "zipvoice",
+          "m": 162,
+          "n": 192,
+          "k": 640,
+          "calls": 4
+        },
+        {
+          "phase": "zipvoice",
+          "m": 1740,
+          "n": 512,
+          "k": 300,
+          "calls": 4
+        },
+        {
+          "phase": "zipvoice",
+          "m": 1740,
+          "n": 100,
+          "k": 512,
+          "calls": 4
+        },
+        {
+          "phase": "zipvoice",
+          "m": 83,
+          "n": 100,
+          "k": 192,
+          "calls": 1
+        },
+        {
+          "phase": "vocos",
+          "m": 335,
+          "n": 1026,
+          "k": 512,
+          "calls": 1
+        },
+        {
+          "phase": "zipvoice",
+          "m": 162,
+          "n": 100,
+          "k": 192,
+          "calls": 1
+        },
+        {
+          "phase": "vocos",
+          "m": 1189,
+          "n": 1026,
+          "k": 512,
+          "calls": 1
+        }
+      ],
+      "linear_input_dtypes": [
+        {
+          "phase": "zipvoice",
+          "dtype": "torch.float16",
+          "calls": 524
+        },
+        {
+          "phase": "zipvoice",
+          "dtype": "torch.float32",
+          "calls": 2008
+        },
+        {
+          "phase": "vocos",
+          "dtype": "torch.float32",
+          "calls": 18
+        },
+        {
+          "phase": "vocos",
+          "dtype": "torch.float16",
+          "calls": 16
+        }
+      ],
+      "linear_input_contiguity": [
+        {
+          "phase": "zipvoice",
+          "contiguous": true,
+          "calls": 2260
+        },
+        {
+          "phase": "zipvoice",
+          "contiguous": false,
+          "calls": 272
+        },
+        {
+          "phase": "vocos",
+          "contiguous": true,
+          "calls": 34
+        }
+      ],
+      "large_outputs": [
+        {
+          "module": "zipvoice.fm_decoder.encoders.0.layers.0.self_attn_weights",
+          "bytes": 48441600,
+          "shape": [
+            4,
+            1,
+            1740,
+            1740
+          ],
+          "dtype": "torch.float32"
+        },
+        {
+          "module": "zipvoice.fm_decoder.encoders.0.layers.1.self_attn_weights",
+          "bytes": 48441600,
+          "shape": [
+            4,
+            1,
+            1740,
+            1740
+          ],
+          "dtype": "torch.float32"
+        },
+        {
+          "module": "zipvoice.fm_decoder.encoders.4.layers.0.self_attn_weights",
+          "bytes": 48441600,
+          "shape": [
+            4,
+            1,
+            1740,
+            1740
+          ],
+          "dtype": "torch.float32"
+        },
+        {
+          "module": "zipvoice.fm_decoder.encoders.4.layers.1.self_attn_weights",
+          "bytes": 48441600,
+          "shape": [
+            4,
+            1,
+            1740,
+            1740
+          ],
+          "dtype": "torch.float32"
+        },
+        {
+          "module": "zipvoice.fm_decoder.encoders.4.layers.2.self_attn_weights",
+          "bytes": 48441600,
+          "shape": [
+            4,
+            1,
+            1740,
+            1740
+          ],
+          "dtype": "torch.float32"
+        },
+        {
+          "module": "zipvoice.fm_decoder.encoders.4.layers.3.self_attn_weights",
+          "bytes": 48441600,
+          "shape": [
+            4,
+            1,
+            1740,
+            1740
+          ],
+          "dtype": "torch.float32"
+        },
+        {
+          "module": "zipvoice.fm_decoder.encoders.1.encoder.layers.0.self_attn_weights",
+          "bytes": 12110400,
+          "shape": [
+            4,
+            1,
+            870,
+            870
+          ],
+          "dtype": "torch.float32"
+        },
+        {
+          "module": "zipvoice.fm_decoder.encoders.1.encoder.layers.1.self_attn_weights",
+          "bytes": 12110400,
+          "shape": [
+            4,
+            1,
+            870,
+            870
+          ],
+          "dtype": "torch.float32"
+        },
+        {
+          "module": "zipvoice.fm_decoder.encoders.3.encoder.layers.0.self_attn_weights",
+          "bytes": 12110400,
+          "shape": [
+            4,
+            1,
+            870,
+            870
+          ],
+          "dtype": "torch.float32"
+        },
+        {
+          "module": "zipvoice.fm_decoder.encoders.3.encoder.layers.1.self_attn_weights",
+          "bytes": 12110400,
+          "shape": [
+            4,
+            1,
+            870,
+            870
+          ],
+          "dtype": "torch.float32"
+        },
+        {
+          "module": "zipvoice.fm_decoder.encoders.3.encoder.layers.2.self_attn_weights",
+          "bytes": 12110400,
+          "shape": [
+            4,
+            1,
+            870,
+            870
+          ],
+          "dtype": "torch.float32"
+        },
+        {
+          "module": "zipvoice.fm_decoder.encoders.3.encoder.layers.3.self_attn_weights",
+          "bytes": 12110400,
+          "shape": [
+            4,
+            1,
+            870,
+            870
+          ],
+          "dtype": "torch.float32"
+        }
+      ],
+      "sampled_result": {
+        "provider": "mps",
+        "sample_rate": 24000,
+        "num_samples": 389632,
+        "duration_seconds": 16.234666666666666,
+        "elapsed_millis": 5291,
+        "rtf": 0.32592858385098716
+      },
+      "memory_sampling": {
+        "interval_ms": 5,
+        "samples": 666,
+        "peaks": {
+          "rss_bytes": 798834688,
+          "footprint_bytes": 1933133552,
+          "peak_footprint_bytes": 1933117168,
+          "peak_rss_bytes": 933134336,
+          "mps_tensor_bytes": 275026944,
+          "mps_driver_bytes": 1290584064
+        },
+        "errors": []
+      },
+      "after_sampled_request": {
+        "rss_bytes": 798834688,
+        "footprint_bytes": 1933133552,
+        "peak_footprint_bytes": 1933133552,
+        "peak_rss_bytes": 933134336,
+        "mps_tensor_bytes": 116688384,
+        "mps_driver_bytes": 1290567680
+      },
+      "after_empty_cache": {
+        "rss_bytes": 798785536,
+        "footprint_bytes": 1907918552,
+        "peak_footprint_bytes": 1933133552,
+        "peak_rss_bytes": 933134336,
+        "mps_tensor_bytes": 116688384,
+        "mps_driver_bytes": 158105600
+      },
+      "one_second_after_empty_cache": {
+        "rss_bytes": 798785536,
+        "footprint_bytes": 794330840,
+        "peak_footprint_bytes": 1933133552,
+        "peak_rss_bytes": 933134336,
+        "mps_tensor_bytes": 116688384,
+        "mps_driver_bytes": 158105600
+      },
+      "microbenchmarks": [
+        {
+          "m": 1740,
+          "n": 1152,
+          "k": 512,
+          "production_calls": 48,
+          "timings": {
+            "int8": {
+              "wall_ms": 1.1300417128950357,
+              "event_ms": 1.111825
+            },
+            "int4": {
+              "wall_ms": 4.033279209397733,
+              "event_ms": 4.0128791
+            },
+            "fp16": {
+              "wall_ms": 0.7478207815438509,
+              "event_ms": 0.7307874999999999
+            }
+          }
+        },
+        {
+          "m": 1740,
+          "n": 1024,
+          "k": 512,
+          "production_calls": 48,
+          "timings": {
+            "int8": {
+              "wall_ms": 0.690833292901516,
+              "event_ms": 0.6808542
+            },
+            "int4": {
+              "wall_ms": 3.603133396245539,
+              "event_ms": 3.5928458
+            },
+            "fp16": {
+              "wall_ms": 0.6418125005438924,
+              "event_ms": 0.6334333
+            }
+          }
+        },
+        {
+          "m": 1740,
+          "n": 1920,
+          "k": 512,
+          "production_calls": 24,
+          "timings": {
+            "int8": {
+              "wall_ms": 1.2538375100120902,
+              "event_ms": 1.2490416999999998
+            },
+            "int4": {
+              "wall_ms": 6.70194998383522,
+              "event_ms": 6.6965833
+            },
+            "fp16": {
+              "wall_ms": 1.1234042001888156,
+              "event_ms": 1.1188749999999998
+            }
+          }
+        },
+        {
+          "m": 1740,
+          "n": 512,
+          "k": 1920,
+          "production_calls": 24,
+          "timings": {
+            "int8": {
+              "wall_ms": 1.1641666991636157,
+              "event_ms": 1.1589667
+            },
+            "int4": {
+              "wall_ms": 6.209783302620053,
+              "event_ms": 6.203449999999999
+            },
+            "fp16": {
+              "wall_ms": 1.1946917045861483,
+              "event_ms": 1.1885499999999998
+            }
+          }
+        },
+        {
+          "m": 1740,
+          "n": 1536,
+          "k": 512,
+          "production_calls": 24,
+          "timings": {
+            "int8": {
+              "wall_ms": 1.0155374882742763,
+              "event_ms": 1.0092792
+            },
+            "int4": {
+              "wall_ms": 5.42299160733819,
+              "event_ms": 5.4148542
+            },
+            "fp16": {
+              "wall_ms": 0.9255999932065606,
+              "event_ms": 0.918525
+            }
+          }
+        },
+        {
+          "m": 1,
+          "n": 1152,
+          "k": 512,
+          "production_calls": 0,
+          "timings": {
+            "int8": {
+              "wall_ms": 0.027962494641542435,
+              "event_ms": 0.0233208
+            },
+            "int4": {
+              "wall_ms": 0.027679186314344406,
+              "event_ms": 0.022516699999999997
+            },
+            "fp16": {
+              "wall_ms": 0.030499999411404133,
+              "event_ms": 0.0268042
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "allocator_threshold_experiment": {
+    "default": {
+      "mode": "int8",
+      "torch": "2.8.0",
+      "steps": 4,
+      "threads": 4,
+      "speed": 1.0,
+      "quantization": {
+        "linear_layers": 289,
+        "fused_layers": 100,
+        "quantized_weight_elements": 135150336
+      },
+      "model_ready": {
+        "rss_bytes": 483360768,
+        "footprint_bytes": 502432752,
+        "peak_footprint_bytes": 521503704,
+        "peak_rss_bytes": 931299328,
+        "mps_tensor_bytes": 138757632,
+        "mps_driver_bytes": 151486464
+      },
+      "stages": [],
+      "result": {
+        "provider": "mps",
+        "sample_rate": 24000,
+        "num_samples": 88320,
+        "duration_seconds": 3.68,
+        "elapsed_millis": 1289,
+        "rtf": 0.3503683989275368
+      },
+      "after_request": {
+        "rss_bytes": 657063936,
+        "footprint_bytes": 1804141912,
+        "peak_footprint_bytes": 1804141912,
+        "peak_rss_bytes": 931299328,
+        "mps_tensor_bytes": 140085760,
+        "mps_driver_bytes": 1300316160
+      }
+    },
+    "fast": {
+      "mode": "int8",
+      "torch": "2.8.0",
+      "steps": 4,
+      "threads": 4,
+      "speed": 1.5,
+      "quantization": {
+        "linear_layers": 289,
+        "fused_layers": 100,
+        "quantized_weight_elements": 135150336
+      },
+      "model_ready": {
+        "rss_bytes": 488210432,
+        "footprint_bytes": 510182408,
+        "peak_footprint_bytes": 530777096,
+        "peak_rss_bytes": 933199872,
+        "mps_tensor_bytes": 138757632,
+        "mps_driver_bytes": 151486464
+      },
+      "stages": [],
+      "result": {
+        "provider": "mps",
+        "sample_rate": 24000,
+        "num_samples": 58880,
+        "duration_seconds": 2.453333333333333,
+        "elapsed_millis": 1319,
+        "rtf": 0.5376089164675922
+      },
+      "after_request": {
+        "rss_bytes": 667664384,
+        "footprint_bytes": 797607256,
+        "peak_footprint_bytes": 797607256,
+        "peak_rss_bytes": 933199872,
+        "mps_tensor_bytes": 139887616,
+        "mps_driver_bytes": 289538048
+      }
+    }
+  }
+}

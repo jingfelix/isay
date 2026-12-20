@@ -1,0 +1,11 @@
+# Standalone experimental MLX runtime; no Torch dependency.
+mlx==0.32.3
+numpy==2.4.6
+scipy==1.17.1
+soundfile==0.14.0
+safetensors==0.8.0
+jieba==0.42.1
+pypinyin==0.55.0
+cn2an==0.5.24
+inflect==7.5.0
+piper-phonemize==1.5.0

@@ -1,0 +1,255 @@
+{
+  "measured_on": "2026-10-14",
+  "hardware": "Apple M4, 24 GiB RAM, macOS 15.6.1",
+  "torch": "2.8.0",
+  "device": "mps",
+  "activation_dtype": "float16 mixed precision with upstream FP32 operations and FP32/complex64 Fourier reconstruction",
+  "quantization": "INT8 per-output-channel symmetric; INT4 per-32-input-weight group affine; private native MPS packed-weight kernels",
+  "quantized_parameter_fraction": 0.9920505349506352,
+  "steps": 4,
+  "threads": 4,
+  "min_chars": 10,
+  "reference": "Same 5.88 second mono PCM16 48 kHz WAV and transcript as previous memory measurements",
+  "runs": [
+    {
+      "mode": "int8",
+      "torch": "2.8.0",
+      "device": "mps",
+      "steps": 4,
+      "threads": 4,
+      "stages": [
+        {
+          "stage": "model_ready",
+          "load_seconds": 3.4325053750071675,
+          "weight_bytes": 138713940,
+          "parameter_dtypes": [
+            "torch.float16"
+          ],
+          "quantization": {
+            "linear_layers": 289,
+            "fused_layers": 100,
+            "quantized_weight_elements": 135150336
+          },
+          "peak_rss_bytes": 915816448,
+          "rss_bytes": 461029376,
+          "footprint_bytes": 519275624,
+          "peak_footprint_bytes": 534594640,
+          "mps_tensor_bytes": 138757632,
+          "mps_driver_bytes": 151470080
+        },
+        {
+          "stage": "short_1",
+          "result": {
+            "provider": "mps",
+            "sample_rate": 24000,
+            "num_samples": 88320,
+            "duration_seconds": 3.68,
+            "elapsed_millis": 1556,
+            "rtf": 0.42292561145428487
+          },
+          "audio": {
+            "finite": true,
+            "rms": 0.01776116972082943,
+            "max_abs": 0.106842041015625,
+            "sample_rate": 24000
+          },
+          "peak_rss_bytes": 915816448,
+          "rss_bytes": 526794752,
+          "footprint_bytes": 1829963216,
+          "peak_footprint_bytes": 1829963216,
+          "mps_tensor_bytes": 140085760,
+          "mps_driver_bytes": 1300332544
+        },
+        {
+          "stage": "short_2",
+          "result": {
+            "provider": "mps",
+            "sample_rate": 24000,
+            "num_samples": 88320,
+            "duration_seconds": 3.68,
+            "elapsed_millis": 916,
+            "rtf": 0.2488297100290251
+          },
+          "audio": {
+            "finite": true,
+            "rms": 0.02217025075774768,
+            "max_abs": 0.135009765625,
+            "sample_rate": 24000
+          },
+          "peak_rss_bytes": 915816448,
+          "rss_bytes": 550191104,
+          "footprint_bytes": 1850262992,
+          "peak_footprint_bytes": 1852474832,
+          "mps_tensor_bytes": 140069632,
+          "mps_driver_bytes": 1300332544
+        },
+        {
+          "stage": "long_1",
+          "result": {
+            "provider": "mps",
+            "sample_rate": 24000,
+            "num_samples": 389632,
+            "duration_seconds": 16.234666666666666,
+            "elapsed_millis": 2853,
+            "rtf": 0.17572263833279167
+          },
+          "audio": {
+            "finite": true,
+            "rms": 0.02218946961838222,
+            "max_abs": 0.17822265625,
+            "sample_rate": 24000
+          },
+          "peak_rss_bytes": 915816448,
+          "rss_bytes": 670269440,
+          "footprint_bytes": 1977059152,
+          "peak_footprint_bytes": 1979926352,
+          "mps_tensor_bytes": 141217280,
+          "mps_driver_bytes": 1315749888
+        },
+        {
+          "stage": "long_2",
+          "result": {
+            "provider": "mps",
+            "sample_rate": 24000,
+            "num_samples": 389632,
+            "duration_seconds": 16.234666666666666,
+            "elapsed_millis": 2707,
+            "rtf": 0.1667516451456652
+          },
+          "audio": {
+            "finite": true,
+            "rms": 0.021022099371992262,
+            "max_abs": 0.17822265625,
+            "sample_rate": 24000
+          },
+          "peak_rss_bytes": 915816448,
+          "rss_bytes": 669876224,
+          "footprint_bytes": 1983285072,
+          "peak_footprint_bytes": 1987069776,
+          "mps_tensor_bytes": 141136640,
+          "mps_driver_bytes": 1315749888
+        }
+      ]
+    },
+    {
+      "mode": "int4",
+      "torch": "2.8.0",
+      "device": "mps",
+      "steps": 4,
+      "threads": 4,
+      "stages": [
+        {
+          "stage": "model_ready",
+          "load_seconds": 3.1597727090120316,
+          "weight_bytes": 86943828,
+          "parameter_dtypes": [
+            "torch.float16"
+          ],
+          "quantization": {
+            "linear_layers": 289,
+            "fused_layers": 100,
+            "quantized_weight_elements": 135150336
+          },
+          "peak_rss_bytes": 974454784,
+          "rss_bytes": 507412480,
+          "footprint_bytes": 486343832,
+          "peak_footprint_bytes": 495043712,
+          "mps_tensor_bytes": 114309376,
+          "mps_driver_bytes": 126304256
+        },
+        {
+          "stage": "short_1",
+          "result": {
+            "provider": "mps",
+            "sample_rate": 24000,
+            "num_samples": 88320,
+            "duration_seconds": 3.68,
+            "elapsed_millis": 2500,
+            "rtf": 0.6794413608630471
+          },
+          "audio": {
+            "finite": true,
+            "rms": 0.016718126740582224,
+            "max_abs": 0.112640380859375,
+            "sample_rate": 24000
+          },
+          "peak_rss_bytes": 974454784,
+          "rss_bytes": 622903296,
+          "footprint_bytes": 1795556840,
+          "peak_footprint_bytes": 1795556840,
+          "mps_tensor_bytes": 115637504,
+          "mps_driver_bytes": 1283538944
+        },
+        {
+          "stage": "short_2",
+          "result": {
+            "provider": "mps",
+            "sample_rate": 24000,
+            "num_samples": 88320,
+            "duration_seconds": 3.68,
+            "elapsed_millis": 1751,
+            "rtf": 0.47592215813220595
+          },
+          "audio": {
+            "finite": true,
+            "rms": 0.021870783175029048,
+            "max_abs": 0.13134765625,
+            "sample_rate": 24000
+          },
+          "peak_rss_bytes": 974454784,
+          "rss_bytes": 576421888,
+          "footprint_bytes": 1820231168,
+          "peak_footprint_bytes": 1822098944,
+          "mps_tensor_bytes": 115621376,
+          "mps_driver_bytes": 1283538944
+        },
+        {
+          "stage": "long_1",
+          "result": {
+            "provider": "mps",
+            "sample_rate": 24000,
+            "num_samples": 389632,
+            "duration_seconds": 16.234666666666666,
+            "elapsed_millis": 5429,
+            "rtf": 0.33441986543206415
+          },
+          "audio": {
+            "finite": true,
+            "rms": 0.022733229717493083,
+            "max_abs": 0.17822265625,
+            "sample_rate": 24000
+          },
+          "peak_rss_bytes": 974454784,
+          "rss_bytes": 601210880,
+          "footprint_bytes": 1954514768,
+          "peak_footprint_bytes": 1957644112,
+          "mps_tensor_bytes": 116769024,
+          "mps_driver_bytes": 1290616832
+        },
+        {
+          "stage": "long_2",
+          "result": {
+            "provider": "mps",
+            "sample_rate": 24000,
+            "num_samples": 389632,
+            "duration_seconds": 16.234666666666666,
+            "elapsed_millis": 5364,
+            "rtf": 0.33038114678090486
+          },
+          "audio": {
+            "finite": true,
+            "rms": 0.020794926915800295,
+            "max_abs": 0.17822265625,
+            "sample_rate": 24000
+          },
+          "peak_rss_bytes": 974454784,
+          "rss_bytes": 610222080,
+          "footprint_bytes": 1952614224,
+          "peak_footprint_bytes": 1960167248,
+          "mps_tensor_bytes": 116688384,
+          "mps_driver_bytes": 1290616832
+        }
+      ]
+    }
+  ]
+}

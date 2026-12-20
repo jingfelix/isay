@@ -1,0 +1,117 @@
+{
+  "measurement": "incremental imports in a fresh process; attribution depends on order and includes transitive dependencies",
+  "stages": [
+    {
+      "stage": "Python and measurement helper",
+      "footprint_mib": 10.875457763671875,
+      "rss_mib": 15.796875,
+      "delta_mib": null,
+      "footprint_bytes": 11403744,
+      "import_ms": null
+    },
+    {
+      "stage": "mlx.core",
+      "footprint_mib": 16.125503540039062,
+      "rss_mib": 26.046875,
+      "delta_mib": 5.2500457763671875,
+      "footprint_bytes": 16908816,
+      "import_ms": 36.54204192571342
+    },
+    {
+      "stage": "numpy",
+      "footprint_mib": 24.813003540039062,
+      "rss_mib": 36.625,
+      "delta_mib": 8.6875,
+      "footprint_bytes": 26018320,
+      "import_ms": 48.58566704206169
+    },
+    {
+      "stage": "soundfile",
+      "footprint_mib": 25.781753540039062,
+      "rss_mib": 37.859375,
+      "delta_mib": 0.96875,
+      "footprint_bytes": 27034128,
+      "import_ms": 9.780458873137832
+    },
+    {
+      "stage": "scipy.signal",
+      "footprint_mib": 76.26615142822266,
+      "rss_mib": 102.453125,
+      "delta_mib": 50.484397888183594,
+      "footprint_bytes": 79970856,
+      "import_ms": 486.63454107008874
+    },
+    {
+      "stage": "mlx.nn",
+      "footprint_mib": 77.10990142822266,
+      "rss_mib": 103.296875,
+      "delta_mib": 0.84375,
+      "footprint_bytes": 80855592,
+      "import_ms": 4.958791192620993
+    },
+    {
+      "stage": "safetensors",
+      "footprint_mib": 77.15677642822266,
+      "rss_mib": 103.78125,
+      "delta_mib": 0.046875,
+      "footprint_bytes": 80904744,
+      "import_ms": 5.035958951339126
+    },
+    {
+      "stage": "jieba",
+      "footprint_mib": 81.64115142822266,
+      "rss_mib": 108.265625,
+      "delta_mib": 4.484375,
+      "footprint_bytes": 85606952,
+      "import_ms": 5.645208060741425
+    },
+    {
+      "stage": "pypinyin",
+      "footprint_mib": 127.12554931640625,
+      "rss_mib": 165.921875,
+      "delta_mib": 45.484397888183594,
+      "footprint_bytes": 133300800,
+      "import_ms": 79.9245829693973
+    },
+    {
+      "stage": "cn2an",
+      "footprint_mib": 130.21929931640625,
+      "rss_mib": 169.015625,
+      "delta_mib": 3.09375,
+      "footprint_bytes": 136544832,
+      "import_ms": 49.06737501733005
+    },
+    {
+      "stage": "inflect",
+      "footprint_mib": 142.35992431640625,
+      "rss_mib": 181.28125,
+      "delta_mib": 12.140625,
+      "footprint_bytes": 149275200,
+      "import_ms": 620.6865829881281
+    },
+    {
+      "stage": "piper_phonemize",
+      "footprint_mib": 142.46929931640625,
+      "rss_mib": 181.59375,
+      "delta_mib": 0.109375,
+      "footprint_bytes": 149389888,
+      "import_ms": 4.342125030234456
+    },
+    {
+      "stage": "mlx_zipvoice.worker",
+      "footprint_mib": 142.53179931640625,
+      "rss_mib": 181.65625,
+      "delta_mib": 0.0625,
+      "footprint_bytes": 149455424,
+      "import_ms": 3.6280001513659954
+    },
+    {
+      "stage": "jieba default dictionary",
+      "footprint_mib": 200.01622009277344,
+      "rss_mib": 252.890625,
+      "delta_mib": 57.48442077636719,
+      "footprint_bytes": 209732208,
+      "import_ms": 211.5027499385178
+    }
+  ]
+}

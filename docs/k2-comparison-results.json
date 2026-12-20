@@ -1,0 +1,1699 @@
+{
+  "date": "2026-10-14",
+  "environment": {
+    "torch": "2.8.0",
+    "k2": "1.24.4",
+    "distribution": "1.24.4.dev20260625+cpu.torch2.8.0",
+    "git_sha1": "345828190ae12bc820643586b4250eb2df2d56f0",
+    "git_date": "Thu Jun 25 07:08:01 2026",
+    "build_type": "Release",
+    "with_cuda": false,
+    "cuda_available": false,
+    "mps_available": true
+  },
+  "benchmark": {
+    "platform": "macOS-15.6.1-arm64-arm-64bit",
+    "python": "3.11.14 (main, Oct 28 2025, 12:11:54) [Clang 20.1.4 ]",
+    "reference": "reference.wav",
+    "reference_text": "这是一段测试语音，用来测试 TTS 模型的生成效果",
+    "short_text": "你好，这是由 isay 生成的一段语音。",
+    "long_text": "这是一次本地语音合成的内存测试。我们使用同一段参考录音，生成一段更长的中文语音，观察模型加载与推理期间的内存占用，并记录输出音频的长度和合成耗时。",
+    "threads": 4,
+    "steps": 4,
+    "probes": [
+      {
+        "device": "cpu",
+        "supported": true,
+        "results": [
+          {
+            "operator": "swoosh_l_forward",
+            "input_dtype": "torch.float32",
+            "output_dtype": "torch.float32",
+            "output_device": "cpu",
+            "output": [
+              0.6050060987472534,
+              -0.016850071027874947,
+              0.33814719319343567,
+              7.005335807800293
+            ]
+          },
+          {
+            "operator": "swoosh_r_forward",
+            "input_dtype": "torch.float32",
+            "output_dtype": "torch.float32",
+            "output_device": "cpu",
+            "output": [
+              0.3268616795539856,
+              0.0,
+              2.41532564163208,
+              9.726754188537598
+            ]
+          },
+          {
+            "operator": "swoosh_l_forward",
+            "input_dtype": "torch.float16",
+            "output_dtype": "torch.float32",
+            "output_device": "cpu",
+            "output": [
+              0.6050060987472534,
+              -0.016850071027874947,
+              0.33814719319343567,
+              7.005335807800293
+            ]
+          },
+          {
+            "operator": "swoosh_r_forward",
+            "input_dtype": "torch.float16",
+            "output_dtype": "torch.float32",
+            "output_device": "cpu",
+            "output": [
+              0.3268616795539856,
+              0.0,
+              2.41532564163208,
+              9.726754188537598
+            ]
+          }
+        ]
+      },
+      {
+        "device": "mps",
+        "supported": false,
+        "error": "\n    Some bad things happened. Please read the above error messages and stack\n    trace. If you are using Python, the following command may be helpful:\n\n      gdb --args python /path/to/your/code.py\n\n    (You can use `gdb` to debug the code. Please consider compiling\n    a debug version of k2.).\n\n    If you are unable to fix it, please open an issue at:\n\n      https://github.com/k2-fsa/k2/issues/new\n    ",
+        "partial_results": []
+      }
+    ],
+    "runs": [
+      {
+        "backend": "fallback",
+        "device": "cpu",
+        "precision": "fp32",
+        "torch": "2.8.0",
+        "k2_distribution": "1.24.4.dev20260625+cpu.torch2.8.0",
+        "stages": [
+          {
+            "stage": "torch_imported",
+            "peak_rss_bytes": 185810944,
+            "rss_bytes": 185778176,
+            "footprint_bytes": 142443216,
+            "peak_footprint_bytes": 142590672
+          },
+          {
+            "stage": "model_ready",
+            "load_seconds": 3.3520093329716474,
+            "peak_rss_bytes": 481050624,
+            "rss_bytes": 481050624,
+            "footprint_bytes": 313066840,
+            "peak_footprint_bytes": 366118232
+          },
+          {
+            "stage": "short_1",
+            "result": {
+              "provider": "cpu",
+              "sample_rate": 24000,
+              "num_samples": 88320,
+              "duration_seconds": 3.68,
+              "elapsed_millis": 3961,
+              "rtf": 1.0764758377816812
+            },
+            "audio": {
+              "finite": true,
+              "rms": 0.019226714968681335,
+              "max_abs": 0.116302490234375,
+              "sample_rate": 24000
+            },
+            "peak_rss_bytes": 1201078272,
+            "rss_bytes": 1201078272,
+            "footprint_bytes": 413419032,
+            "peak_footprint_bytes": 426231200
+          },
+          {
+            "stage": "short_2",
+            "result": {
+              "provider": "cpu",
+              "sample_rate": 24000,
+              "num_samples": 88320,
+              "duration_seconds": 3.68,
+              "elapsed_millis": 2601,
+              "rtf": 0.7066648097901159
+            },
+            "audio": {
+              "finite": true,
+              "rms": 0.018561286851763725,
+              "max_abs": 0.13238525390625,
+              "sample_rate": 24000
+            },
+            "peak_rss_bytes": 1201356800,
+            "rss_bytes": 1201356800,
+            "footprint_bytes": 412255768,
+            "peak_footprint_bytes": 426231200
+          },
+          {
+            "stage": "long_1",
+            "result": {
+              "provider": "cpu",
+              "sample_rate": 24000,
+              "num_samples": 389632,
+              "duration_seconds": 16.234666666666666,
+              "elapsed_millis": 6917,
+              "rtf": 0.4260454043822789
+            },
+            "audio": {
+              "finite": true,
+              "rms": 0.023198289796710014,
+              "max_abs": 0.17822265625,
+              "sample_rate": 24000
+            },
+            "peak_rss_bytes": 1502707712,
+            "rss_bytes": 1502707712,
+            "footprint_bytes": 420202344,
+            "peak_footprint_bytes": 611485376
+          },
+          {
+            "stage": "long_2",
+            "result": {
+              "provider": "cpu",
+              "sample_rate": 24000,
+              "num_samples": 389632,
+              "duration_seconds": 16.234666666666666,
+              "elapsed_millis": 7020,
+              "rtf": 0.4323992664643053
+            },
+            "audio": {
+              "finite": true,
+              "rms": 0.020993011072278023,
+              "max_abs": 0.150421142578125,
+              "sample_rate": 24000
+            },
+            "peak_rss_bytes": 1521369088,
+            "rss_bytes": 1517846528,
+            "footprint_bytes": 416810856,
+            "peak_footprint_bytes": 611485376
+          },
+          {
+            "stage": "long_3",
+            "result": {
+              "provider": "cpu",
+              "sample_rate": 24000,
+              "num_samples": 389632,
+              "duration_seconds": 16.234666666666666,
+              "elapsed_millis": 7145,
+              "rtf": 0.4401305334373444
+            },
+            "audio": {
+              "finite": true,
+              "rms": 0.021750906482338905,
+              "max_abs": 0.172393798828125,
+              "sample_rate": 24000
+            },
+            "peak_rss_bytes": 1521369088,
+            "rss_bytes": 1518387200,
+            "footprint_bytes": 417154920,
+            "peak_footprint_bytes": 611485376
+          }
+        ],
+        "k2_loaded": false,
+        "weight_bytes": 544933272,
+        "parameter_dtypes": [
+          "torch.float32"
+        ],
+        "repeat": 1
+      },
+      {
+        "backend": "k2",
+        "device": "cpu",
+        "precision": "fp32",
+        "torch": "2.8.0",
+        "k2_distribution": "1.24.4.dev20260625+cpu.torch2.8.0",
+        "stages": [
+          {
+            "stage": "torch_imported",
+            "peak_rss_bytes": 187580416,
+            "rss_bytes": 187629568,
+            "footprint_bytes": 144327424,
+            "peak_footprint_bytes": 144392960
+          },
+          {
+            "stage": "model_ready",
+            "load_seconds": 1.7598604171071202,
+            "peak_rss_bytes": 446808064,
+            "rss_bytes": 446808064,
+            "footprint_bytes": 314066264,
+            "peak_footprint_bytes": 363365720
+          },
+          {
+            "stage": "short_1",
+            "result": {
+              "provider": "cpu",
+              "sample_rate": 24000,
+              "num_samples": 88320,
+              "duration_seconds": 3.68,
+              "elapsed_millis": 2944,
+              "rtf": 0.8000098845197657
+            },
+            "audio": {
+              "finite": true,
+              "rms": 0.019226713106036186,
+              "max_abs": 0.116302490234375,
+              "sample_rate": 24000
+            },
+            "peak_rss_bytes": 1161854976,
+            "rss_bytes": 1161854976,
+            "footprint_bytes": 378324504,
+            "peak_footprint_bytes": 426935712
+          },
+          {
+            "stage": "short_2",
+            "result": {
+              "provider": "cpu",
+              "sample_rate": 24000,
+              "num_samples": 88320,
+              "duration_seconds": 3.68,
+              "elapsed_millis": 2664,
+              "rtf": 0.7238533967250512
+            },
+            "audio": {
+              "finite": true,
+              "rms": 0.018561284989118576,
+              "max_abs": 0.13238525390625,
+              "sample_rate": 24000
+            },
+            "peak_rss_bytes": 1168801792,
+            "rss_bytes": 1168801792,
+            "footprint_bytes": 378357272,
+            "peak_footprint_bytes": 426935712
+          },
+          {
+            "stage": "long_1",
+            "result": {
+              "provider": "cpu",
+              "sample_rate": 24000,
+              "num_samples": 389632,
+              "duration_seconds": 16.234666666666666,
+              "elapsed_millis": 7456,
+              "rtf": 0.4592491299712571
+            },
+            "audio": {
+              "finite": true,
+              "rms": 0.02319825440645218,
+              "max_abs": 0.17822265625,
+              "sample_rate": 24000
+            },
+            "peak_rss_bytes": 1414676480,
+            "rss_bytes": 1414676480,
+            "footprint_bytes": 379193048,
+            "peak_footprint_bytes": 572294824
+          },
+          {
+            "stage": "long_2",
+            "result": {
+              "provider": "cpu",
+              "sample_rate": 24000,
+              "num_samples": 389632,
+              "duration_seconds": 16.234666666666666,
+              "elapsed_millis": 7577,
+              "rtf": 0.4667425391302275
+            },
+            "audio": {
+              "finite": true,
+              "rms": 0.020992999896407127,
+              "max_abs": 0.150421142578125,
+              "sample_rate": 24000
+            },
+            "peak_rss_bytes": 1422983168,
+            "rss_bytes": 1422983168,
+            "footprint_bytes": 383829816,
+            "peak_footprint_bytes": 572294824
+          },
+          {
+            "stage": "long_3",
+            "result": {
+              "provider": "cpu",
+              "sample_rate": 24000,
+              "num_samples": 389632,
+              "duration_seconds": 16.234666666666666,
+              "elapsed_millis": 7723,
+              "rtf": 0.4757209777445459
+            },
+            "audio": {
+              "finite": true,
+              "rms": 0.021750910207629204,
+              "max_abs": 0.172393798828125,
+              "sample_rate": 24000
+            },
+            "peak_rss_bytes": 1428553728,
+            "rss_bytes": 1428553728,
+            "footprint_bytes": 382666552,
+            "peak_footprint_bytes": 572294824
+          }
+        ],
+        "k2_loaded": true,
+        "k2_call_counts": {
+          "swoosh_l_forward:cpu:torch.float32": 1632,
+          "swoosh_r_forward:cpu:torch.float32": 1280
+        },
+        "weight_bytes": 544933272,
+        "parameter_dtypes": [
+          "torch.float32"
+        ],
+        "repeat": 1
+      },
+      {
+        "backend": "fallback",
+        "device": "cpu",
+        "precision": "fp16",
+        "torch": "2.8.0",
+        "k2_distribution": "1.24.4.dev20260625+cpu.torch2.8.0",
+        "stages": [
+          {
+            "stage": "torch_imported",
+            "peak_rss_bytes": 184713216,
+            "rss_bytes": 184713216,
+            "footprint_bytes": 141378256,
+            "peak_footprint_bytes": 141492944
+          },
+          {
+            "stage": "model_ready",
+            "load_seconds": 1.8218976671341807,
+            "peak_rss_bytes": 1106903040,
+            "rss_bytes": 643301376,
+            "footprint_bytes": 517407800,
+            "peak_footprint_bytes": 517407800
+          },
+          {
+            "stage": "short_1",
+            "result": {
+              "provider": "cpu",
+              "sample_rate": 24000,
+              "num_samples": 88320,
+              "duration_seconds": 3.68,
+              "elapsed_millis": 13121,
+              "rtf": 3.56554389702227
+            },
+            "audio": {
+              "finite": true,
+              "rms": 0.019361035898327827,
+              "max_abs": 0.11614990234375,
+              "sample_rate": 24000
+            },
+            "peak_rss_bytes": 1106903040,
+            "rss_bytes": 870203392,
+            "footprint_bytes": 595739968,
+            "peak_footprint_bytes": 623150256
+          },
+          {
+            "stage": "short_2",
+            "result": {
+              "provider": "cpu",
+              "sample_rate": 24000,
+              "num_samples": 88320,
+              "duration_seconds": 3.68,
+              "elapsed_millis": 12937,
+              "rtf": 3.51552334696348
+            },
+            "audio": {
+              "finite": true,
+              "rms": 0.018576500937342644,
+              "max_abs": 0.132598876953125,
+              "sample_rate": 24000
+            },
+            "peak_rss_bytes": 1106903040,
+            "rss_bytes": 890667008,
+            "footprint_bytes": 599623048,
+            "peak_footprint_bytes": 623150256
+          },
+          {
+            "stage": "long_1",
+            "result": {
+              "provider": "cpu",
+              "sample_rate": 24000,
+              "num_samples": 389632,
+              "duration_seconds": 16.234666666666666,
+              "elapsed_millis": 49229,
+              "rtf": 3.0323653010971268
+            },
+            "audio": {
+              "finite": true,
+              "rms": 0.023219848051667213,
+              "max_abs": 0.17822265625,
+              "sample_rate": 24000
+            },
+            "peak_rss_bytes": 1107083264,
+            "rss_bytes": 1107099648,
+            "footprint_bytes": 598672872,
+            "peak_footprint_bytes": 696583584
+          },
+          {
+            "stage": "long_2",
+            "result": {
+              "provider": "cpu",
+              "sample_rate": 24000,
+              "num_samples": 389632,
+              "duration_seconds": 16.234666666666666,
+              "elapsed_millis": 50073,
+              "rtf": 3.084329539131613
+            },
+            "audio": {
+              "finite": true,
+              "rms": 0.021016571670770645,
+              "max_abs": 0.150054931640625,
+              "sample_rate": 24000
+            },
+            "peak_rss_bytes": 1145503744,
+            "rss_bytes": 1145503744,
+            "footprint_bytes": 598853096,
+            "peak_footprint_bytes": 696583584
+          },
+          {
+            "stage": "long_3",
+            "result": {
+              "provider": "cpu",
+              "sample_rate": 24000,
+              "num_samples": 389632,
+              "duration_seconds": 16.234666666666666,
+              "elapsed_millis": 50448,
+              "rtf": 3.1074284170280793
+            },
+            "audio": {
+              "finite": true,
+              "rms": 0.021792389452457428,
+              "max_abs": 0.17303466796875,
+              "sample_rate": 24000
+            },
+            "peak_rss_bytes": 1159200768,
+            "rss_bytes": 1039597568,
+            "footprint_bytes": 670320104,
+            "peak_footprint_bytes": 709182952
+          }
+        ],
+        "k2_loaded": false,
+        "weight_bytes": 272466636,
+        "parameter_dtypes": [
+          "torch.float16"
+        ],
+        "repeat": 1
+      },
+      {
+        "backend": "k2",
+        "device": "cpu",
+        "precision": "fp16",
+        "torch": "2.8.0",
+        "k2_distribution": "1.24.4.dev20260625+cpu.torch2.8.0",
+        "stages": [
+          {
+            "stage": "torch_imported",
+            "peak_rss_bytes": 185860096,
+            "rss_bytes": 185909248,
+            "footprint_bytes": 142574288,
+            "peak_footprint_bytes": 142574288
+          },
+          {
+            "stage": "model_ready",
+            "load_seconds": 2.2249159580096602,
+            "peak_rss_bytes": 1103134720,
+            "rss_bytes": 688177152,
+            "footprint_bytes": 574899208,
+            "peak_footprint_bytes": 597001224
+          },
+          {
+            "stage": "short_1",
+            "result": {
+              "provider": "cpu",
+              "sample_rate": 24000,
+              "num_samples": 88320,
+              "duration_seconds": 3.68,
+              "elapsed_millis": 10836,
+              "rtf": 2.9446113679391006
+            },
+            "audio": {
+              "finite": true,
+              "rms": 0.019384445622563362,
+              "max_abs": 0.116241455078125,
+              "sample_rate": 24000
+            },
+            "peak_rss_bytes": 1103134720,
+            "rss_bytes": 851787776,
+            "footprint_bytes": 651527440,
+            "peak_footprint_bytes": 670499944
+          },
+          {
+            "stage": "short_2",
+            "result": {
+              "provider": "cpu",
+              "sample_rate": 24000,
+              "num_samples": 88320,
+              "duration_seconds": 3.68,
+              "elapsed_millis": 10774,
+              "rtf": 2.927661016861827
+            },
+            "audio": {
+              "finite": true,
+              "rms": 0.018372809514403343,
+              "max_abs": 0.13250732421875,
+              "sample_rate": 24000
+            },
+            "peak_rss_bytes": 1103134720,
+            "rss_bytes": 895090688,
+            "footprint_bytes": 650937688,
+            "peak_footprint_bytes": 689522008
+          },
+          {
+            "stage": "long_1",
+            "result": {
+              "provider": "cpu",
+              "sample_rate": 24000,
+              "num_samples": 389632,
+              "duration_seconds": 16.234666666666666,
+              "elapsed_millis": 45525,
+              "rtf": 2.804206774593224
+            },
+            "audio": {
+              "finite": true,
+              "rms": 0.02321775257587433,
+              "max_abs": 0.17822265625,
+              "sample_rate": 24000
+            },
+            "peak_rss_bytes": 1103134720,
+            "rss_bytes": 809517056,
+            "footprint_bytes": 680347088,
+            "peak_footprint_bytes": 763856336
+          },
+          {
+            "stage": "long_2",
+            "result": {
+              "provider": "cpu",
+              "sample_rate": 24000,
+              "num_samples": 389632,
+              "duration_seconds": 16.234666666666666,
+              "elapsed_millis": 50511,
+              "rtf": 3.111313003031295
+            },
+            "audio": {
+              "finite": true,
+              "rms": 0.021010175347328186,
+              "max_abs": 0.150054931640625,
+              "sample_rate": 24000
+            },
+            "peak_rss_bytes": 1103134720,
+            "rss_bytes": 589676544,
+            "footprint_bytes": 684721616,
+            "peak_footprint_bytes": 763856336
+          },
+          {
+            "stage": "long_3",
+            "result": {
+              "provider": "cpu",
+              "sample_rate": 24000,
+              "num_samples": 389632,
+              "duration_seconds": 16.234666666666666,
+              "elapsed_millis": 52751,
+              "rtf": 3.249275814094376
+            },
+            "audio": {
+              "finite": true,
+              "rms": 0.021782945841550827,
+              "max_abs": 0.172943115234375,
+              "sample_rate": 24000
+            },
+            "peak_rss_bytes": 1103134720,
+            "rss_bytes": 663044096,
+            "footprint_bytes": 681412048,
+            "peak_footprint_bytes": 763856336
+          }
+        ],
+        "k2_loaded": true,
+        "k2_call_counts": {
+          "swoosh_l_forward:cpu:torch.float16": 1632,
+          "swoosh_r_forward:cpu:torch.float16": 1280
+        },
+        "weight_bytes": 272466636,
+        "parameter_dtypes": [
+          "torch.float16"
+        ],
+        "repeat": 1
+      },
+      {
+        "backend": "fallback",
+        "device": "mps",
+        "precision": "fp32",
+        "torch": "2.8.0",
+        "k2_distribution": "1.24.4.dev20260625+cpu.torch2.8.0",
+        "stages": [
+          {
+            "stage": "torch_imported",
+            "peak_rss_bytes": 186908672,
+            "rss_bytes": 186957824,
+            "footprint_bytes": 143672088,
+            "peak_footprint_bytes": 143672088,
+            "mps_tensor_bytes": 0,
+            "mps_driver_bytes": 475136
+          },
+          {
+            "stage": "model_ready",
+            "load_seconds": 2.572672416921705,
+            "peak_rss_bytes": 406929408,
+            "rss_bytes": 406929408,
+            "footprint_bytes": 960218144,
+            "peak_footprint_bytes": 960218144,
+            "mps_tensor_bytes": 545159680,
+            "mps_driver_bytes": 604471296
+          },
+          {
+            "stage": "short_1",
+            "result": {
+              "provider": "mps",
+              "sample_rate": 24000,
+              "num_samples": 88320,
+              "duration_seconds": 3.68,
+              "elapsed_millis": 1844,
+              "rtf": 0.5010439877641265
+            },
+            "audio": {
+              "finite": true,
+              "rms": 0.01788743957877159,
+              "max_abs": 0.10491943359375,
+              "sample_rate": 24000
+            },
+            "peak_rss_bytes": 479215616,
+            "rss_bytes": 367951872,
+            "footprint_bytes": 2224506272,
+            "peak_footprint_bytes": 2224506272,
+            "mps_tensor_bytes": 546611200,
+            "mps_driver_bytes": 1711210496
+          },
+          {
+            "stage": "short_2",
+            "result": {
+              "provider": "mps",
+              "sample_rate": 24000,
+              "num_samples": 88320,
+              "duration_seconds": 3.68,
+              "elapsed_millis": 878,
+              "rtf": 0.23846488911658525
+            },
+            "audio": {
+              "finite": true,
+              "rms": 0.022230394184589386,
+              "max_abs": 0.13336181640625,
+              "sample_rate": 24000
+            },
+            "peak_rss_bytes": 479215616,
+            "rss_bytes": 404471808,
+            "footprint_bytes": 2240742840,
+            "peak_footprint_bytes": 2247706040,
+            "mps_tensor_bytes": 546611200,
+            "mps_driver_bytes": 1711210496
+          },
+          {
+            "stage": "long_1",
+            "result": {
+              "provider": "mps",
+              "sample_rate": 24000,
+              "num_samples": 389632,
+              "duration_seconds": 16.234666666666666,
+              "elapsed_millis": 4293,
+              "rtf": 0.2644306423008545
+            },
+            "audio": {
+              "finite": true,
+              "rms": 0.02234380878508091,
+              "max_abs": 0.17822265625,
+              "sample_rate": 24000
+            },
+            "peak_rss_bytes": 505872384,
+            "rss_bytes": 504348672,
+            "footprint_bytes": 2351122160,
+            "peak_footprint_bytes": 2351892208,
+            "mps_tensor_bytes": 547723264,
+            "mps_driver_bytes": 1720025088
+          },
+          {
+            "stage": "long_2",
+            "result": {
+              "provider": "mps",
+              "sample_rate": 24000,
+              "num_samples": 389632,
+              "duration_seconds": 16.234666666666666,
+              "elapsed_millis": 3748,
+              "rtf": 0.23088924934297897
+            },
+            "audio": {
+              "finite": true,
+              "rms": 0.0212715994566679,
+              "max_abs": 0.17822265625,
+              "sample_rate": 24000
+            },
+            "peak_rss_bytes": 512491520,
+            "rss_bytes": 495878144,
+            "footprint_bytes": 2356987632,
+            "peak_footprint_bytes": 2357511920,
+            "mps_tensor_bytes": 547723264,
+            "mps_driver_bytes": 1720025088
+          },
+          {
+            "stage": "long_3",
+            "result": {
+              "provider": "mps",
+              "sample_rate": 24000,
+              "num_samples": 389632,
+              "duration_seconds": 16.234666666666666,
+              "elapsed_millis": 2684,
+              "rtf": 0.1653213031740973
+            },
+            "audio": {
+              "finite": true,
+              "rms": 0.02171562798321247,
+              "max_abs": 0.174896240234375,
+              "sample_rate": 24000
+            },
+            "peak_rss_bytes": 512491520,
+            "rss_bytes": 508067840,
+            "footprint_bytes": 2355054320,
+            "peak_footprint_bytes": 2362590960,
+            "mps_tensor_bytes": 547723264,
+            "mps_driver_bytes": 1720025088
+          },
+          {
+            "stage": "cache_released_after_1s",
+            "peak_rss_bytes": 512491520,
+            "rss_bytes": 508133376,
+            "footprint_bytes": 1262716656,
+            "peak_footprint_bytes": 2362590960,
+            "mps_tensor_bytes": 547723264,
+            "mps_driver_bytes": 629506048
+          }
+        ],
+        "k2_loaded": false,
+        "weight_bytes": 544933272,
+        "parameter_dtypes": [
+          "torch.float32"
+        ],
+        "repeat": 1
+      },
+      {
+        "device": "mps",
+        "precision": "fp32",
+        "backend": "k2",
+        "skipped": "Native k2 Swoosh does not support this device; see probe"
+      },
+      {
+        "backend": "fallback",
+        "device": "mps",
+        "precision": "fp16",
+        "torch": "2.8.0",
+        "k2_distribution": "1.24.4.dev20260625+cpu.torch2.8.0",
+        "stages": [
+          {
+            "stage": "torch_imported",
+            "peak_rss_bytes": 186138624,
+            "rss_bytes": 186187776,
+            "footprint_bytes": 142852816,
+            "peak_footprint_bytes": 142852816,
+            "mps_tensor_bytes": 0,
+            "mps_driver_bytes": 475136
+          },
+          {
+            "stage": "model_ready",
+            "load_seconds": 2.0435133748687804,
+            "peak_rss_bytes": 886915072,
+            "rss_bytes": 440401920,
+            "footprint_bytes": 651871216,
+            "peak_footprint_bytes": 685900760,
+            "mps_tensor_bytes": 272601088,
+            "mps_driver_bytes": 294092800
+          },
+          {
+            "stage": "short_1",
+            "result": {
+              "provider": "mps",
+              "sample_rate": 24000,
+              "num_samples": 88320,
+              "duration_seconds": 3.68,
+              "elapsed_millis": 1288,
+              "rtf": 0.3498778418440412
+            },
+            "audio": {
+              "finite": true,
+              "rms": 0.017885282635688782,
+              "max_abs": 0.10418701171875,
+              "sample_rate": 24000
+            },
+            "peak_rss_bytes": 886915072,
+            "rss_bytes": 614711296,
+            "footprint_bytes": 1938949440,
+            "peak_footprint_bytes": 1938949440,
+            "mps_tensor_bytes": 273929728,
+            "mps_driver_bytes": 1442791424
+          },
+          {
+            "stage": "short_2",
+            "result": {
+              "provider": "mps",
+              "sample_rate": 24000,
+              "num_samples": 88320,
+              "duration_seconds": 3.68,
+              "elapsed_millis": 802,
+              "rtf": 0.21780558207588593
+            },
+            "audio": {
+              "finite": true,
+              "rms": 0.022227197885513306,
+              "max_abs": 0.133148193359375,
+              "sample_rate": 24000
+            },
+            "peak_rss_bytes": 886915072,
+            "rss_bytes": 633667584,
+            "footprint_bytes": 1956906352,
+            "peak_footprint_bytes": 1956906352,
+            "mps_tensor_bytes": 273913600,
+            "mps_driver_bytes": 1442791424
+          },
+          {
+            "stage": "long_1",
+            "result": {
+              "provider": "mps",
+              "sample_rate": 24000,
+              "num_samples": 389632,
+              "duration_seconds": 16.234666666666666,
+              "elapsed_millis": 4903,
+              "rtf": 0.30199567288625834
+            },
+            "audio": {
+              "finite": true,
+              "rms": 0.022263236343860626,
+              "max_abs": 0.17822265625,
+              "sample_rate": 24000
+            },
+            "peak_rss_bytes": 886915072,
+            "rss_bytes": 609222656,
+            "footprint_bytes": 2091271920,
+            "peak_footprint_bytes": 2093221616,
+            "mps_tensor_bytes": 275227392,
+            "mps_driver_bytes": 1449525248
+          },
+          {
+            "stage": "long_2",
+            "result": {
+              "provider": "mps",
+              "sample_rate": 24000,
+              "num_samples": 389632,
+              "duration_seconds": 16.234666666666666,
+              "elapsed_millis": 3329,
+              "rtf": 0.20507258899366415
+            },
+            "audio": {
+              "finite": true,
+              "rms": 0.021261299028992653,
+              "max_abs": 0.17822265625,
+              "sample_rate": 24000
+            },
+            "peak_rss_bytes": 886915072,
+            "rss_bytes": 625770496,
+            "footprint_bytes": 2098579184,
+            "peak_footprint_bytes": 2099087088,
+            "mps_tensor_bytes": 275144192,
+            "mps_driver_bytes": 1449525248
+          },
+          {
+            "stage": "long_3",
+            "result": {
+              "provider": "mps",
+              "sample_rate": 24000,
+              "num_samples": 389632,
+              "duration_seconds": 16.234666666666666,
+              "elapsed_millis": 3138,
+              "rtf": 0.19327316539949962
+            },
+            "audio": {
+              "finite": true,
+              "rms": 0.021658433601260185,
+              "max_abs": 0.1748046875,
+              "sample_rate": 24000
+            },
+            "peak_rss_bytes": 886915072,
+            "rss_bytes": 631013376,
+            "footprint_bytes": 2100791024,
+            "peak_footprint_bytes": 2101135088,
+            "mps_tensor_bytes": 275144192,
+            "mps_driver_bytes": 1449525248
+          },
+          {
+            "stage": "cache_released_after_1s",
+            "peak_rss_bytes": 886915072,
+            "rss_bytes": 630996992,
+            "footprint_bytes": 968328944,
+            "peak_footprint_bytes": 2101135088,
+            "mps_tensor_bytes": 275144192,
+            "mps_driver_bytes": 317063168
+          }
+        ],
+        "k2_loaded": false,
+        "weight_bytes": 272466636,
+        "parameter_dtypes": [
+          "torch.float16"
+        ],
+        "repeat": 1
+      },
+      {
+        "device": "mps",
+        "precision": "fp16",
+        "backend": "k2",
+        "skipped": "Native k2 Swoosh does not support this device; see probe"
+      }
+    ]
+  },
+  "parity": {
+    "fp32": {
+      "backend": "k2",
+      "precision": "fp32",
+      "device": "cpu",
+      "torch": "2.8.0",
+      "k2_loaded": true,
+      "results": {
+        "text_condition": {
+          "shape": [
+            1,
+            897,
+            100
+          ],
+          "dtype": "float32",
+          "finite": true,
+          "relative_rmse": 2.8810522935579636e-07,
+          "cosine": 0.9999999999999585,
+          "max_abs_error": 1.1920928955078125e-07
+        },
+        "velocity": {
+          "shape": [
+            1,
+            897,
+            100
+          ],
+          "dtype": "float32",
+          "finite": true,
+          "relative_rmse": 3.0578771143570335e-06,
+          "cosine": 0.9999999999953259,
+          "max_abs_error": 0.000133514404296875
+        },
+        "sampled_features": {
+          "shape": [
+            1,
+            897,
+            100
+          ],
+          "dtype": "float32",
+          "finite": true,
+          "relative_rmse": 1.2959606506210015e-05,
+          "cosine": 0.9999999999160262,
+          "max_abs_error": 0.00024047493934631348
+        },
+        "vocos_waveform": {
+          "shape": [
+            1,
+            88320
+          ],
+          "dtype": "float32",
+          "finite": true,
+          "relative_rmse": 7.456739044681055e-05,
+          "cosine": 0.9999999972199884,
+          "max_abs_error": 0.0003312826156616211
+        },
+        "case91_velocity": {
+          "shape": [
+            1,
+            91,
+            100
+          ],
+          "dtype": "float32",
+          "finite": true,
+          "relative_rmse": 1.0684705065485902e-06,
+          "cosine": 0.9999999999994296,
+          "max_abs_error": 5.9604644775390625e-06
+        },
+        "case96_velocity": {
+          "shape": [
+            1,
+            96,
+            100
+          ],
+          "dtype": "float32",
+          "finite": true,
+          "relative_rmse": 9.145008855060836e-07,
+          "cosine": 0.9999999999995824,
+          "max_abs_error": 5.602836608886719e-06
+        }
+      }
+    },
+    "fp16": {
+      "backend": "k2",
+      "precision": "fp16",
+      "device": "cpu",
+      "torch": "2.8.0",
+      "k2_loaded": true,
+      "results": {
+        "text_condition": {
+          "shape": [
+            1,
+            897,
+            100
+          ],
+          "dtype": "float16",
+          "finite": true,
+          "relative_rmse": 0.0007070352443759794,
+          "cosine": 0.9999997520859483,
+          "max_abs_error": 0.00017911195755004883
+        },
+        "velocity": {
+          "shape": [
+            1,
+            897,
+            100
+          ],
+          "dtype": "float16",
+          "finite": true,
+          "relative_rmse": 0.005269021379401322,
+          "cosine": 0.9999861562485174,
+          "max_abs_error": 0.18298232555389404
+        },
+        "sampled_features": {
+          "shape": [
+            1,
+            897,
+            100
+          ],
+          "dtype": "float32",
+          "finite": true,
+          "relative_rmse": 0.011795897308893457,
+          "cosine": 0.9999304318463971,
+          "max_abs_error": 0.444321870803833
+        },
+        "vocos_waveform": {
+          "shape": [
+            1,
+            88320
+          ],
+          "dtype": "float32",
+          "finite": true,
+          "relative_rmse": 0.26017568876574776,
+          "cosine": 0.966157581861494,
+          "max_abs_error": 0.589022696018219
+        },
+        "case91_velocity": {
+          "shape": [
+            1,
+            91,
+            100
+          ],
+          "dtype": "float16",
+          "finite": true,
+          "relative_rmse": 0.2639273572236608,
+          "cosine": 0.9703768057351136,
+          "max_abs_error": 1.3078458309173584
+        },
+        "case96_velocity": {
+          "shape": [
+            1,
+            96,
+            100
+          ],
+          "dtype": "float16",
+          "finite": true,
+          "relative_rmse": 0.2925936170269283,
+          "cosine": 0.9633415149914951,
+          "max_abs_error": 1.8402526378631592
+        }
+      }
+    }
+  },
+  "summary": [
+    {
+      "device": "cpu",
+      "precision": "fp32",
+      "backend": "fallback",
+      "peak_rss_mib": 1450.890625,
+      "peak_footprint_mib": 583.1578979492188,
+      "warm_long_median_ms": 7082.5
+    },
+    {
+      "device": "cpu",
+      "precision": "fp32",
+      "backend": "k2",
+      "peak_rss_mib": 1362.375,
+      "peak_footprint_mib": 545.7828750610352,
+      "warm_long_median_ms": 7650.0
+    },
+    {
+      "device": "cpu",
+      "precision": "fp16",
+      "backend": "fallback",
+      "peak_rss_mib": 1105.5,
+      "peak_footprint_mib": 676.3295669555664,
+      "warm_long_median_ms": 50260.5
+    },
+    {
+      "device": "cpu",
+      "precision": "fp16",
+      "backend": "k2",
+      "peak_rss_mib": 1052.03125,
+      "peak_footprint_mib": 728.4701690673828,
+      "warm_long_median_ms": 51631.0
+    },
+    {
+      "device": "mps",
+      "precision": "fp32",
+      "backend": "fallback",
+      "peak_rss_mib": 488.75,
+      "peak_footprint_mib": 2253.142318725586,
+      "warm_long_median_ms": 3216.0
+    },
+    {
+      "device": "mps",
+      "precision": "fp16",
+      "backend": "fallback",
+      "peak_rss_mib": 845.828125,
+      "peak_footprint_mib": 2003.798568725586,
+      "warm_long_median_ms": 3233.5
+    }
+  ],
+  "mlx_same_round": [
+    {
+      "variant": "balanced",
+      "mode": "fp16",
+      "peak_rss_mib": 562.265625,
+      "peak_footprint_mib": 638.8134384155273,
+      "warm_long_median_ms": 1516.5,
+      "raw": {
+        "variant": "balanced",
+        "mode": "fp16",
+        "mlx": "0.32.3",
+        "options": {
+          "precision": "half",
+          "fused": true,
+          "relative_view": true,
+          "eval_attention": true
+        },
+        "stages": [
+          {
+            "stage": "imports",
+            "footprint_bytes": 148325024,
+            "peak_footprint_bytes": 148325024,
+            "rss_bytes": 188121088,
+            "peak_rss_bytes": 188121088,
+            "mlx_active_bytes": 0,
+            "mlx_cache_bytes": 0,
+            "mlx_peak_active_bytes": 0
+          },
+          {
+            "stage": "model_ready",
+            "footprint_bytes": 429441888,
+            "peak_footprint_bytes": 430523232,
+            "rss_bytes": 473071616,
+            "peak_rss_bytes": 473071616,
+            "mlx_active_bytes": 272988372,
+            "mlx_cache_bytes": 0,
+            "mlx_peak_active_bytes": 272988380
+          },
+          {
+            "stage": "short_1",
+            "result": {
+              "provider": "mlx",
+              "mode": "fp16",
+              "sample_rate": 24000,
+              "num_samples": 88320,
+              "duration_seconds": 3.68,
+              "elapsed_millis": 1046,
+              "rtf": 0.2843134850516672
+            },
+            "audio": {
+              "finite": true,
+              "rms": 0.01853032410144806,
+              "max_abs": 0.1314697265625,
+              "sample_rate": 24000
+            },
+            "sample_peaks": {
+              "footprint_bytes": 599999424,
+              "peak_footprint_bytes": 622838696,
+              "rss_bytes": 562839552,
+              "peak_rss_bytes": 562839552,
+              "mlx_active_bytes": 325178780,
+              "mlx_cache_bytes": 0,
+              "mlx_peak_active_bytes": 325178780
+            },
+            "sampling_errors": [],
+            "footprint_bytes": 548930472,
+            "peak_footprint_bytes": 622838696,
+            "rss_bytes": 563183616,
+            "peak_rss_bytes": 563396608,
+            "mlx_active_bytes": 272986498,
+            "mlx_cache_bytes": 0,
+            "mlx_peak_active_bytes": 325178780
+          },
+          {
+            "stage": "short_2",
+            "result": {
+              "provider": "mlx",
+              "mode": "fp16",
+              "sample_rate": 24000,
+              "num_samples": 88320,
+              "duration_seconds": 3.68,
+              "elapsed_millis": 843,
+              "rtf": 0.2291429573391645
+            },
+            "audio": {
+              "finite": true,
+              "rms": 0.02113467827439308,
+              "max_abs": 0.1170654296875,
+              "sample_rate": 24000
+            },
+            "sample_peaks": {
+              "footprint_bytes": 604275648,
+              "peak_footprint_bytes": 622838696,
+              "rss_bytes": 571047936,
+              "peak_rss_bytes": 571047936,
+              "mlx_active_bytes": 325176738,
+              "mlx_cache_bytes": 0,
+              "mlx_peak_active_bytes": 325176738
+            },
+            "sampling_errors": [],
+            "footprint_bytes": 552174504,
+            "peak_footprint_bytes": 622838696,
+            "rss_bytes": 571031552,
+            "peak_rss_bytes": 571228160,
+            "mlx_active_bytes": 272986498,
+            "mlx_cache_bytes": 0,
+            "mlx_peak_active_bytes": 325176738
+          },
+          {
+            "stage": "long_1",
+            "result": {
+              "provider": "mlx",
+              "mode": "fp16",
+              "sample_rate": 24000,
+              "num_samples": 389632,
+              "duration_seconds": 16.234666666666666,
+              "elapsed_millis": 1909,
+              "rtf": 0.11760380050762063
+            },
+            "audio": {
+              "finite": true,
+              "rms": 0.02138061448931694,
+              "max_abs": 0.17822265625,
+              "sample_rate": 24000
+            },
+            "sample_peaks": {
+              "footprint_bytes": 669844440,
+              "peak_footprint_bytes": 669844440,
+              "rss_bytes": 581320704,
+              "peak_rss_bytes": 581320704,
+              "mlx_active_bytes": 385081988,
+              "mlx_cache_bytes": 0,
+              "mlx_peak_active_bytes": 390554244
+            },
+            "sampling_errors": [],
+            "footprint_bytes": 554140608,
+            "peak_footprint_bytes": 669844440,
+            "rss_bytes": 581943296,
+            "peak_rss_bytes": 582582272,
+            "mlx_active_bytes": 272986786,
+            "mlx_cache_bytes": 0,
+            "mlx_peak_active_bytes": 390554244
+          },
+          {
+            "stage": "long_2",
+            "result": {
+              "provider": "mlx",
+              "mode": "fp16",
+              "sample_rate": 24000,
+              "num_samples": 389632,
+              "duration_seconds": 16.234666666666666,
+              "elapsed_millis": 1499,
+              "rtf": 0.09232528125114603
+            },
+            "audio": {
+              "finite": true,
+              "rms": 0.022217487916350365,
+              "max_abs": 0.17822265625,
+              "sample_rate": 24000
+            },
+            "sample_peaks": {
+              "footprint_bytes": 665945048,
+              "peak_footprint_bytes": 669844440,
+              "rss_bytes": 586596352,
+              "peak_rss_bytes": 586776576,
+              "mlx_active_bytes": 385081988,
+              "mlx_cache_bytes": 0,
+              "mlx_peak_active_bytes": 390193796
+            },
+            "sampling_errors": [],
+            "footprint_bytes": 552436672,
+            "peak_footprint_bytes": 669844440,
+            "rss_bytes": 586563584,
+            "peak_rss_bytes": 587202560,
+            "mlx_active_bytes": 272986786,
+            "mlx_cache_bytes": 0,
+            "mlx_peak_active_bytes": 390193796
+          },
+          {
+            "stage": "long_3",
+            "result": {
+              "provider": "mlx",
+              "mode": "fp16",
+              "sample_rate": 24000,
+              "num_samples": 389632,
+              "duration_seconds": 16.234666666666666,
+              "elapsed_millis": 1534,
+              "rtf": 0.09447573612065639
+            },
+            "audio": {
+              "finite": true,
+              "rms": 0.020466873422265053,
+              "max_abs": 0.14892578125,
+              "sample_rate": 24000
+            },
+            "sample_peaks": {
+              "footprint_bytes": 664175576,
+              "peak_footprint_bytes": 669844440,
+              "rss_bytes": 589185024,
+              "peak_rss_bytes": 589185024,
+              "mlx_active_bytes": 385081988,
+              "mlx_cache_bytes": 0,
+              "mlx_peak_active_bytes": 388588164
+            },
+            "sampling_errors": [],
+            "footprint_bytes": 552403904,
+            "peak_footprint_bytes": 669844440,
+            "rss_bytes": 588922880,
+            "peak_rss_bytes": 589578240,
+            "mlx_active_bytes": 272986786,
+            "mlx_cache_bytes": 0,
+            "mlx_peak_active_bytes": 388588164
+          }
+        ],
+        "logical_model_bytes": 272468684,
+        "optimization_stats": {
+          "approx_computed": 0,
+          "approx_reused": 0,
+          "approx_deltas": []
+        },
+        "torch_imported": false,
+        "idle": {
+          "footprint_bytes": 551764928,
+          "peak_footprint_bytes": 669844440,
+          "rss_bytes": 588922880,
+          "peak_rss_bytes": 589578240,
+          "mlx_active_bytes": 272986786,
+          "mlx_cache_bytes": 0,
+          "mlx_peak_active_bytes": 388588164
+        }
+      }
+    },
+    {
+      "variant": "fused_view",
+      "mode": "fp16",
+      "peak_rss_mib": 549.90625,
+      "peak_footprint_mib": 678.7665634155273,
+      "warm_long_median_ms": 1494.0,
+      "raw": {
+        "variant": "fused_view",
+        "mode": "fp16",
+        "mlx": "0.32.3",
+        "options": {
+          "precision": "half",
+          "fused": true,
+          "relative_view": true
+        },
+        "stages": [
+          {
+            "stage": "imports",
+            "footprint_bytes": 147784376,
+            "peak_footprint_bytes": 147784376,
+            "rss_bytes": 190906368,
+            "peak_rss_bytes": 190906368,
+            "mlx_active_bytes": 0,
+            "mlx_cache_bytes": 0,
+            "mlx_peak_active_bytes": 0
+          },
+          {
+            "stage": "model_ready",
+            "footprint_bytes": 426410872,
+            "peak_footprint_bytes": 429884280,
+            "rss_bytes": 474333184,
+            "peak_rss_bytes": 475496448,
+            "mlx_active_bytes": 272988372,
+            "mlx_cache_bytes": 0,
+            "mlx_peak_active_bytes": 272988380
+          },
+          {
+            "stage": "short_1",
+            "result": {
+              "provider": "mlx",
+              "mode": "fp16",
+              "sample_rate": 24000,
+              "num_samples": 88320,
+              "duration_seconds": 3.68,
+              "elapsed_millis": 895,
+              "rtf": 0.2431937950820176
+            },
+            "audio": {
+              "finite": true,
+              "rms": 0.01853032410144806,
+              "max_abs": 0.1314697265625,
+              "sample_rate": 24000
+            },
+            "sample_peaks": {
+              "footprint_bytes": 612697048,
+              "peak_footprint_bytes": 612697048,
+              "rss_bytes": 564051968,
+              "peak_rss_bytes": 564051968,
+              "mlx_active_bytes": 339480418,
+              "mlx_cache_bytes": 0,
+              "mlx_peak_active_bytes": 339480418
+            },
+            "sampling_errors": [],
+            "footprint_bytes": 546718680,
+            "peak_footprint_bytes": 612697048,
+            "rss_bytes": 564035584,
+            "peak_rss_bytes": 564248576,
+            "mlx_active_bytes": 272986498,
+            "mlx_cache_bytes": 0,
+            "mlx_peak_active_bytes": 339480418
+          },
+          {
+            "stage": "short_2",
+            "result": {
+              "provider": "mlx",
+              "mode": "fp16",
+              "sample_rate": 24000,
+              "num_samples": 88320,
+              "duration_seconds": 3.68,
+              "elapsed_millis": 534,
+              "rtf": 0.1451836277619409
+            },
+            "audio": {
+              "finite": true,
+              "rms": 0.02113467827439308,
+              "max_abs": 0.1170654296875,
+              "sample_rate": 24000
+            },
+            "sample_peaks": {
+              "footprint_bytes": 614056920,
+              "peak_footprint_bytes": 653919192,
+              "rss_bytes": 570474496,
+              "peak_rss_bytes": 570474496,
+              "mlx_active_bytes": 338611620,
+              "mlx_cache_bytes": 0,
+              "mlx_peak_active_bytes": 339478376
+            },
+            "sampling_errors": [],
+            "footprint_bytes": 547947480,
+            "peak_footprint_bytes": 653919192,
+            "rss_bytes": 570458112,
+            "peak_rss_bytes": 570654720,
+            "mlx_active_bytes": 272986498,
+            "mlx_cache_bytes": 0,
+            "mlx_peak_active_bytes": 339478376
+          },
+          {
+            "stage": "long_1",
+            "result": {
+              "provider": "mlx",
+              "mode": "fp16",
+              "sample_rate": 24000,
+              "num_samples": 389632,
+              "duration_seconds": 16.234666666666666,
+              "elapsed_millis": 1478,
+              "rtf": 0.09102390718674037
+            },
+            "audio": {
+              "finite": true,
+              "rms": 0.02138061448931694,
+              "max_abs": 0.17822265625,
+              "sample_rate": 24000
+            },
+            "sample_peaks": {
+              "footprint_bytes": 711738328,
+              "peak_footprint_bytes": 711738328,
+              "rss_bytes": 571113472,
+              "peak_rss_bytes": 571113472,
+              "mlx_active_bytes": 436211962,
+              "mlx_cache_bytes": 0,
+              "mlx_peak_active_bytes": 436211962
+            },
+            "sampling_errors": [],
+            "footprint_bytes": 547488728,
+            "peak_footprint_bytes": 711738328,
+            "rss_bytes": 571080704,
+            "peak_rss_bytes": 571736064,
+            "mlx_active_bytes": 272986786,
+            "mlx_cache_bytes": 0,
+            "mlx_peak_active_bytes": 436211962
+          },
+          {
+            "stage": "long_2",
+            "result": {
+              "provider": "mlx",
+              "mode": "fp16",
+              "sample_rate": 24000,
+              "num_samples": 389632,
+              "duration_seconds": 16.234666666666666,
+              "elapsed_millis": 1475,
+              "rtf": 0.09085959061708256
+            },
+            "audio": {
+              "finite": true,
+              "rms": 0.022217487916350365,
+              "max_abs": 0.17822265625,
+              "sample_rate": 24000
+            },
+            "sample_peaks": {
+              "footprint_bytes": 709034968,
+              "peak_footprint_bytes": 711738328,
+              "rss_bytes": 573636608,
+              "peak_rss_bytes": 573636608,
+              "mlx_active_bytes": 436211962,
+              "mlx_cache_bytes": 0,
+              "mlx_peak_active_bytes": 436211962
+            },
+            "sampling_errors": [],
+            "footprint_bytes": 547636184,
+            "peak_footprint_bytes": 711738328,
+            "rss_bytes": 573505536,
+            "peak_rss_bytes": 574160896,
+            "mlx_active_bytes": 272986786,
+            "mlx_cache_bytes": 0,
+            "mlx_peak_active_bytes": 436211962
+          },
+          {
+            "stage": "long_3",
+            "result": {
+              "provider": "mlx",
+              "mode": "fp16",
+              "sample_rate": 24000,
+              "num_samples": 389632,
+              "duration_seconds": 16.234666666666666,
+              "elapsed_millis": 1513,
+              "rtf": 0.09320810406109925
+            },
+            "audio": {
+              "finite": true,
+              "rms": 0.020466873422265053,
+              "max_abs": 0.14892578125,
+              "sample_rate": 24000
+            },
+            "sample_peaks": {
+              "footprint_bytes": 710018008,
+              "peak_footprint_bytes": 711738328,
+              "rss_bytes": 576077824,
+              "peak_rss_bytes": 576077824,
+              "mlx_active_bytes": 436211962,
+              "mlx_cache_bytes": 0,
+              "mlx_peak_active_bytes": 436211962
+            },
+            "sampling_errors": [],
+            "footprint_bytes": 547947480,
+            "peak_footprint_bytes": 711738328,
+            "rss_bytes": 576159744,
+            "peak_rss_bytes": 576618496,
+            "mlx_active_bytes": 272986786,
+            "mlx_cache_bytes": 0,
+            "mlx_peak_active_bytes": 436211962
+          }
+        ],
+        "logical_model_bytes": 272468684,
+        "optimization_stats": {
+          "approx_computed": 0,
+          "approx_reused": 0,
+          "approx_deltas": []
+        },
+        "torch_imported": false,
+        "idle": {
+          "footprint_bytes": 547554264,
+          "peak_footprint_bytes": 711738328,
+          "rss_bytes": 576159744,
+          "peak_rss_bytes": 576618496,
+          "mlx_active_bytes": 272986786,
+          "mlx_cache_bytes": 0,
+          "mlx_peak_active_bytes": 436211962
+        }
+      }
+    }
+  ],
+  "audio_comparisons": [
+    {
+      "precision": "fp32",
+      "label": "short_2",
+      "k2_vs_fallback_relative_rmse": 0.0002245903426228698,
+      "pcm16_exact": false
+    },
+    {
+      "precision": "fp32",
+      "label": "long_3",
+      "k2_vs_fallback_relative_rmse": 0.00015431001324874908,
+      "pcm16_exact": false
+    },
+    {
+      "precision": "fp16",
+      "label": "short_2",
+      "k2_vs_fallback_relative_rmse": 0.14524250650075515,
+      "pcm16_exact": false
+    },
+    {
+      "precision": "fp16",
+      "label": "long_3",
+      "k2_vs_fallback_relative_rmse": 0.08591008978533078,
+      "pcm16_exact": false
+    }
+  ],
+  "mlx_precision_vs_torch_fp32": {
+    "text_condition": {
+      "relative_rmse": 0.0007897525346146961,
+      "cosine": 0.999999695139217
+    },
+    "velocity": {
+      "relative_rmse": 0.00813174424294003,
+      "cosine": 0.9999669416013063
+    },
+    "sampled_features": {
+      "relative_rmse": 0.016874476179150225,
+      "cosine": 0.9998576159125411
+    }
+  },
+  "mlx_original_comparison": [
+    {
+      "set": "fp16_weights",
+      "variant": "balanced",
+      "mode": "fp16",
+      "peak_footprint_mib": 633.6885070800781,
+      "mlx_peak_active_mib": 372.46155166625977,
+      "warm_long_median_ms": 1692.5,
+      "idle_footprint_mib": 527.5323257446289
+    },
+    {
+      "set": "fp16_weights",
+      "variant": "fused_view",
+      "mode": "fp16",
+      "peak_footprint_mib": 684.1729049682617,
+      "mlx_peak_active_mib": 416.0041446685791,
+      "warm_long_median_ms": 1416.5,
+      "idle_footprint_mib": 528.2510299682617
+    }
+  ]
+}

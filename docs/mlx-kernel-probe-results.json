@@ -1,0 +1,143 @@
+{
+  "measured_on": "2026-10-14",
+  "hardware": "Apple M4, 24 GiB, macOS 15.6.1",
+  "scope": "Prepared kernel microbenchmark only; not a ported ZipVoice or end-to-end memory measurement",
+  "runs": [
+    {
+      "framework": "mlx",
+      "version": "0.32.3",
+      "quantization": "MLX affine group32; Torch INT8 per-row symmetric / INT4 affine group32",
+      "method": "FP16 inputs; prepared random weights; synchronize each operation; median of 3x10; excludes packing, padding, bias and speech model",
+      "results": [
+        {
+          "m": 1740,
+          "n": 1152,
+          "k": 512,
+          "timings_ms": {
+            "fp16": 1.542154187336564,
+            "int8": 1.0941499844193459,
+            "int4": 1.0658875107765198
+          }
+        },
+        {
+          "m": 1740,
+          "n": 1024,
+          "k": 512,
+          "timings_ms": {
+            "fp16": 0.904337503015995,
+            "int8": 0.9713917039334774,
+            "int4": 0.9861999889835715
+          }
+        },
+        {
+          "m": 1740,
+          "n": 1920,
+          "k": 512,
+          "timings_ms": {
+            "fp16": 1.4049833873286843,
+            "int8": 1.5241374960169196,
+            "int4": 1.4877500012516975
+          }
+        },
+        {
+          "m": 1740,
+          "n": 512,
+          "k": 1920,
+          "timings_ms": {
+            "fp16": 1.4039833098649979,
+            "int8": 1.5196291962638497,
+            "int4": 1.5173791907727718
+          }
+        },
+        {
+          "m": 1740,
+          "n": 1536,
+          "k": 512,
+          "timings_ms": {
+            "fp16": 1.1791791999712586,
+            "int8": 1.2924249982461333,
+            "int4": 1.2819583993405104
+          }
+        },
+        {
+          "m": 1,
+          "n": 1152,
+          "k": 512,
+          "timings_ms": {
+            "fp16": 0.19770420622080564,
+            "int8": 0.18793330527842045,
+            "int4": 0.18131660763174295
+          }
+        }
+      ]
+    },
+    {
+      "framework": "torch",
+      "version": "2.8.0",
+      "quantization": "MLX affine group32; Torch INT8 per-row symmetric / INT4 affine group32",
+      "method": "FP16 inputs; prepared random weights; synchronize each operation; median of 3x10; excludes packing, padding, bias and speech model",
+      "results": [
+        {
+          "m": 1740,
+          "n": 1152,
+          "k": 512,
+          "timings_ms": {
+            "fp16": 1.1913291178643703,
+            "int8": 1.0007709031924605,
+            "int4": 4.229629202745855
+          }
+        },
+        {
+          "m": 1740,
+          "n": 1024,
+          "k": 512,
+          "timings_ms": {
+            "fp16": 0.8562083123251796,
+            "int8": 0.9530958021059632,
+            "int4": 3.8522041868418455
+          }
+        },
+        {
+          "m": 1740,
+          "n": 1920,
+          "k": 512,
+          "timings_ms": {
+            "fp16": 1.353141712024808,
+            "int8": 1.4778250129893422,
+            "int4": 6.836033309809864
+          }
+        },
+        {
+          "m": 1740,
+          "n": 512,
+          "k": 1920,
+          "timings_ms": {
+            "fp16": 1.4321584021672606,
+            "int8": 1.3890541857108474,
+            "int4": 6.319387489929795
+          }
+        },
+        {
+          "m": 1740,
+          "n": 1536,
+          "k": 512,
+          "timings_ms": {
+            "fp16": 1.1863625142723322,
+            "int8": 1.2388959061354399,
+            "int4": 5.483033321797848
+          }
+        },
+        {
+          "m": 1,
+          "n": 1152,
+          "k": 512,
+          "timings_ms": {
+            "fp16": 0.18392500933259726,
+            "int8": 0.17288331873714924,
+            "int4": 0.17285828944295645
+          }
+        }
+      ]
+    }
+  ]
+}
