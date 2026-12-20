@@ -16,7 +16,6 @@ __pycache__/
 .DS_Store
 
 
-# Swift build products and the downloaded espeak-ng sources (GPL-3.0)
+# Swift build products
 /.build/
-/Sources/CEspeak/vendor/
 /Sources/isay/Version.swift

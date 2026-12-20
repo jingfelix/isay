@@ -170,9 +170,9 @@ models/.mlx-venv/bin/python scripts/compare_text.py
 MLX 和 sherpa-onnx 实验记录，isay 运行时不使用它们。PyTorch 脚本的依赖锁定在
 `scripts/torch-requirements.txt`。
 
-英文音素使用 [espeak-ng](https://github.com/csukuangfj/espeak-ng)，构建时由
-`scripts/fetch_espeak.sh` 下载并静态链接。它采用 GPL-3.0 许可证，分发编译好的 isay 时
-需要遵守该许可证。
+中文分词、拼音和数字读法来自 [swift-chinese-g2p](https://github.com/jingfelix/swift-chinese-g2p)（MIT）。
+英文音素来自 [espeak-ng](https://github.com/espeak-ng/espeak-ng-spm)，它采用 GPL-3.0 许可证并静态链接，
+分发编译好的 isay 时需要遵守该许可证。
 
 上游参考：
 

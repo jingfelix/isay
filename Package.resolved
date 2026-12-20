@@ -1,6 +1,14 @@
 {
-  "originHash" : "143ef701ccd3094d1268620e4af26568d5974815f2067a48ee77a120d7819458",
+  "originHash" : "3ec29b26d2b838e517f23448a2e2b8e3893e919c5630a7ff8d11225d6662a7a5",
   "pins" : [
+    {
+      "identity" : "espeak-ng-spm",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/espeak-ng/espeak-ng-spm",
+      "state" : {
+        "revision" : "fd28f6460cc4cdf631528c8e2f7bd825747aac5c"
+      }
+    },
     {
       "identity" : "mlx-swift",
       "kind" : "remoteSourceControl",

@@ -35,6 +35,5 @@ clean:
 	rm -rf bin $(DERIVED)
 
 prepare:
-	@sh scripts/fetch_espeak.sh
 	@echo 'let version = "$(VERSION)"' | cmp -s - Sources/isay/Version.swift \
 		|| echo 'let version = "$(VERSION)"' > Sources/isay/Version.swift

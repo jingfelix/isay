@@ -4,6 +4,9 @@
 swift-chinese-g2p reads words outside pypinyin's dictionary by way of their parts. Its
 own comparison script supplies the matching reference, taken from the build's checkout.
 
+Of 174,288 texts, 34 in the mixed suites are known to differ: the espeak-ng release isay
+uses reads a full stop right before an emoji or bracket slightly differently.
+
 The suites run in parallel processes; each one starts its own isay-bench.
 """
 
